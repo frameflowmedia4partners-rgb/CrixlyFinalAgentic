@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawKit
+import CrixlyKit
 
 enum GatewayRemoteConfig {
     enum TokenValue: Equatable {

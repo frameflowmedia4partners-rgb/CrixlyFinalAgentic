@@ -1,4 +1,4 @@
-import OpenClawProtocol
+import CrixlyProtocol
 import SwiftUI
 
 extension ChannelsSettings {

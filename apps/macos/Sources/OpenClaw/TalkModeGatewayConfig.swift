@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawKit
+import CrixlyKit
 
 struct TalkModeGatewayConfigState {
     let activeProvider: String

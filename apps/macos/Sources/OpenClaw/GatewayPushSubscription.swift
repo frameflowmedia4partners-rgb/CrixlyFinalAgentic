@@ -1,4 +1,4 @@
-import OpenClawKit
+import CrixlyKit
 
 enum GatewayPushSubscription {
     @MainActor

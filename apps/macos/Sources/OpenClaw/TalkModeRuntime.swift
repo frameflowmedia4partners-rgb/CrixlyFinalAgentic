@@ -1,7 +1,7 @@
 import AVFoundation
 import Foundation
-import OpenClawChatUI
-import OpenClawKit
+import CrixlyChatUI
+import CrixlyKit
 import OSLog
 import Speech
 
@@ -13,8 +13,8 @@ actor TalkModeRuntime {
         case systemVoiceOnly
     }
 
-    private let logger = Logger(subsystem: "ai.openclaw", category: "talk.runtime")
-    private let ttsLogger = Logger(subsystem: "ai.openclaw", category: "talk.tts")
+    private let logger = Logger(subsystem: "ai.Crixly", category: "talk.runtime")
+    private let ttsLogger = Logger(subsystem: "ai.Crixly", category: "talk.tts")
     private static let defaultModelIdFallback = "eleven_v3"
     private static let defaultTalkProvider = "elevenlabs"
     private static let defaultSilenceTimeoutMs = TalkDefaults.silenceTimeoutMs
@@ -434,9 +434,9 @@ actor TalkModeRuntime {
         do {
             let history = try await GatewayConnection.shared.chatHistory(sessionKey: sessionKey)
             let messages = history.messages ?? []
-            let decoded: [OpenClawChatMessage] = messages.compactMap { item in
+            let decoded: [CrixlyChatMessage] = messages.compactMap { item in
                 guard let data = try? JSONEncoder().encode(item) else { return nil }
-                return try? JSONDecoder().decode(OpenClawChatMessage.self, from: data)
+                return try? JSONDecoder().decode(CrixlyChatMessage.self, from: data)
             }
             let assistant = decoded.last { message in
                 guard message.role == "assistant" else { return false }

@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawProtocol
+import CrixlyProtocol
 
 extension ChannelsStore {
     func start() {

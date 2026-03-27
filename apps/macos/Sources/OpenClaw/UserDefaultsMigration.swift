@@ -1,7 +1,7 @@
 import Foundation
 
-private let legacyDefaultsPrefix = "openclaw."
-private let defaultsPrefix = "openclaw."
+private let legacyDefaultsPrefix = "Crixly."
+private let defaultsPrefix = "Crixly."
 
 func migrateLegacyDefaults() {
     let defaults = UserDefaults.standard

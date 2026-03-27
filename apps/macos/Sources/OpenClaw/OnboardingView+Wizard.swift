@@ -1,5 +1,5 @@
 import Observation
-import OpenClawProtocol
+import CrixlyProtocol
 import SwiftUI
 
 extension OnboardingView {

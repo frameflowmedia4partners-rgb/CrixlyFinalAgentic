@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawIPC
+import CrixlyIPC
 
 enum ShellExecutor {
     struct ShellResult {

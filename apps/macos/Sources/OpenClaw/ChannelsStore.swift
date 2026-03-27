@@ -1,6 +1,6 @@
 import Foundation
 import Observation
-import OpenClawProtocol
+import CrixlyProtocol
 
 struct ChannelsStatusSnapshot: Codable {
     struct WhatsAppSelf: Codable {

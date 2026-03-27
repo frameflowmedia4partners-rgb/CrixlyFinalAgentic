@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawProtocol
+import CrixlyProtocol
 
 struct SkillsStatusReport: Codable {
     let workspaceDir: String
