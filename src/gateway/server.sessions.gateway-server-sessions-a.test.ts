@@ -170,7 +170,7 @@ let sessionStoreCaseSeq = 0;
 
 beforeAll(async () => {
   harness = await startGatewayServerHarness();
-  sharedSessionStoreDir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-sessions-"));
+  sharedSessionStoreDir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-sessions-"));
 });
 
 afterAll(async () => {
@@ -459,7 +459,7 @@ describe("gateway server sessions", () => {
         JSON.stringify({
           message: {
             role: "assistant",
-            provider: "openclaw",
+            provider: "crixly",
             model: "delivery-mirror",
             usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
           },
@@ -2232,7 +2232,7 @@ describe("gateway server sessions", () => {
   });
 
   test("session:patch hook fires with correct context", async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-sessions-patch-hook-"));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-sessions-patch-hook-"));
     const storePath = path.join(dir, "sessions.json");
     testState.sessionStorePath = storePath;
 
@@ -2278,7 +2278,7 @@ describe("gateway server sessions", () => {
   });
 
   test("session:patch hook does not fire for webchat clients", async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-sessions-webchat-hook-"));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-sessions-webchat-hook-"));
     const storePath = path.join(dir, "sessions.json");
     testState.sessionStorePath = storePath;
 
@@ -2320,7 +2320,7 @@ describe("gateway server sessions", () => {
   });
 
   test("session:patch hook only fires after successful patch", async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-sessions-success-hook-"));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-sessions-success-hook-"));
     const storePath = path.join(dir, "sessions.json");
     testState.sessionStorePath = storePath;
 
@@ -2432,7 +2432,7 @@ describe("gateway server sessions", () => {
   });
 
   test("control-ui client can delete sessions even in webchat mode", async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-sessions-control-ui-delete-"));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-sessions-control-ui-delete-"));
     const storePath = path.join(dir, "sessions.json");
     testState.sessionStorePath = storePath;
 

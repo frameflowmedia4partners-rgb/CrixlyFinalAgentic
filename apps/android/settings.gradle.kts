@@ -14,6 +14,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "OpenClawNodeAndroid"
+rootProject.name = "CrixlyNodeAndroid"
 include(":app")
 include(":benchmark")

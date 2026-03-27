@@ -1,4 +1,4 @@
-package ai.openclaw.app.chat
+package org.crixly.app.chat
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

@@ -3,7 +3,7 @@ import os from "node:os";
 import {
   resolveLoggerBackedRuntime,
   safeParseJsonWithSchema,
-} from "openclaw/plugin-sdk/extension-shared";
+} from "crixly/plugin-sdk/extension-shared";
 import { z } from "zod";
 import {
   type RuntimeEnv,

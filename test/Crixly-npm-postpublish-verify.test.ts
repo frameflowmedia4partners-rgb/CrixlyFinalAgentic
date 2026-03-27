@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   buildPublishedInstallScenarios,
   collectInstalledPackageErrors,
-} from "../scripts/openclaw-npm-postpublish-verify.ts";
+} from "../scripts/CRIXLY-npm-postpublish-verify.ts";
 
 describe("buildPublishedInstallScenarios", () => {
   it("uses a single fresh scenario for plain stable releases", () => {
     expect(buildPublishedInstallScenarios("2026.3.23")).toEqual([
       {
         name: "fresh-exact",
-        installSpecs: ["openclaw@2026.3.23"],
+        installSpecs: ["CRIXLY@2026.3.23"],
         expectedVersion: "2026.3.23",
       },
     ]);
@@ -19,12 +19,12 @@ describe("buildPublishedInstallScenarios", () => {
     expect(buildPublishedInstallScenarios("2026.3.23-2")).toEqual([
       {
         name: "fresh-exact",
-        installSpecs: ["openclaw@2026.3.23-2"],
+        installSpecs: ["CRIXLY@2026.3.23-2"],
         expectedVersion: "2026.3.23-2",
       },
       {
         name: "upgrade-from-base-stable",
-        installSpecs: ["openclaw@2026.3.23", "openclaw@2026.3.23-2"],
+        installSpecs: ["CRIXLY@2026.3.23", "CRIXLY@2026.3.23-2"],
         expectedVersion: "2026.3.23-2",
       },
     ]);
@@ -37,7 +37,7 @@ describe("collectInstalledPackageErrors", () => {
       collectInstalledPackageErrors({
         expectedVersion: "2026.3.23-2",
         installedVersion: "2026.3.23",
-        packageRoot: "/tmp/empty-openclaw",
+        packageRoot: "/tmp/empty-CRIXLY",
       }),
     ).toEqual([
       "installed package version mismatch: expected 2026.3.23-2, found 2026.3.23.",

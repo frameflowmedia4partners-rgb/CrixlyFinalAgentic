@@ -43,7 +43,7 @@ export const TEST_PLUGIN_AGENT_CTX: PluginHookAgentContext = {
   agentId: "test-agent",
   sessionKey: "test-session",
   sessionId: "test-session-id",
-  workspaceDir: "/tmp/openclaw-test",
+  workspaceDir: "/tmp/crixly-test",
   messageProvider: "test",
 };
 

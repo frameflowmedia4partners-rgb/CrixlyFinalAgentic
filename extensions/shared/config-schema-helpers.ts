@@ -1,1 +1,1 @@
-export { requireChannelOpenAllowFrom } from "openclaw/plugin-sdk/extension-shared";
+export { requireChannelOpenAllowFrom } from "crixly/plugin-sdk/extension-shared";

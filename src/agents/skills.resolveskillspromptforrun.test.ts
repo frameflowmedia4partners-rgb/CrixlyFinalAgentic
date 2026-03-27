@@ -6,7 +6,7 @@ describe("resolveSkillsPromptForRun", () => {
   it("prefers snapshot prompt when available", () => {
     const prompt = resolveSkillsPromptForRun({
       skillsSnapshot: { prompt: "SNAPSHOT", skills: [] },
-      workspaceDir: "/tmp/openclaw",
+      workspaceDir: "/tmp/crixly",
     });
     expect(prompt).toBe("SNAPSHOT");
   });
@@ -19,7 +19,7 @@ describe("resolveSkillsPromptForRun", () => {
         baseDir: "/app/skills/demo-skill",
         sourceInfo: {
           path: "/app/skills/demo-skill/SKILL.md",
-          source: "openclaw-bundled",
+          source: "crixly-bundled",
           scope: "project",
           origin: "top-level",
           baseDir: "/app/skills/demo-skill",
@@ -30,7 +30,7 @@ describe("resolveSkillsPromptForRun", () => {
     };
     const prompt = resolveSkillsPromptForRun({
       entries: [entry],
-      workspaceDir: "/tmp/openclaw",
+      workspaceDir: "/tmp/crixly",
     });
     expect(prompt).toContain("<available_skills>");
     expect(prompt).toContain("/app/skills/demo-skill/SKILL.md");

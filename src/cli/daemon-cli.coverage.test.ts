@@ -28,8 +28,8 @@ const buildGatewayInstallPlan = vi.fn(
     programArguments: ["/bin/node", "cli", "gateway", "--port", String(params.port)],
     workingDirectory: process.cwd(),
     environment: {
-      OPENCLAW_GATEWAY_PORT: String(params.port),
-      ...(params.token ? { OPENCLAW_GATEWAY_TOKEN: params.token } : {}),
+      CRIXLY_GATEWAY_PORT: String(params.port),
+      ...(params.token ? { CRIXLY_GATEWAY_TOKEN: params.token } : {}),
     },
   }),
 );
@@ -126,15 +126,15 @@ describe("daemon-cli coverage", () => {
   beforeEach(() => {
     daemonProgram = createDaemonProgram();
     envSnapshot = captureEnv([
-      "OPENCLAW_STATE_DIR",
-      "OPENCLAW_CONFIG_PATH",
-      "OPENCLAW_GATEWAY_PORT",
-      "OPENCLAW_PROFILE",
+      "CRIXLY_STATE_DIR",
+      "CRIXLY_CONFIG_PATH",
+      "CRIXLY_GATEWAY_PORT",
+      "CRIXLY_PROFILE",
     ]);
-    process.env.OPENCLAW_STATE_DIR = "/tmp/openclaw-cli-state";
-    process.env.OPENCLAW_CONFIG_PATH = "/tmp/openclaw-cli-state/openclaw.json";
-    delete process.env.OPENCLAW_GATEWAY_PORT;
-    delete process.env.OPENCLAW_PROFILE;
+    process.env.CRIXLY_STATE_DIR = "/tmp/crixly-cli-state";
+    process.env.CRIXLY_CONFIG_PATH = "/tmp/crixly-cli-state/crixly.json";
+    delete process.env.CRIXLY_GATEWAY_PORT;
+    delete process.env.CRIXLY_PROFILE;
     serviceReadCommand.mockResolvedValue(null);
     resolveGatewayProbeAuthWithSecretInputs.mockClear();
     buildGatewayInstallPlan.mockClear();
@@ -166,12 +166,12 @@ describe("daemon-cli coverage", () => {
     serviceReadCommand.mockResolvedValueOnce({
       programArguments: ["/bin/node", "cli", "gateway", "--port", "19001"],
       environment: {
-        OPENCLAW_PROFILE: "dev",
-        OPENCLAW_STATE_DIR: "/tmp/openclaw-daemon-state",
-        OPENCLAW_CONFIG_PATH: "/tmp/openclaw-daemon-state/openclaw.json",
-        OPENCLAW_GATEWAY_PORT: "19001",
+        CRIXLY_PROFILE: "dev",
+        CRIXLY_STATE_DIR: "/tmp/crixly-daemon-state",
+        CRIXLY_CONFIG_PATH: "/tmp/crixly-daemon-state/crixly.json",
+        CRIXLY_GATEWAY_PORT: "19001",
       },
-      sourcePath: "/tmp/ai.openclaw.gateway.plist",
+      sourcePath: "/tmp/ai.crixly.gateway.plist",
     });
 
     await runDaemonCommand(["daemon", "status", "--json"]);

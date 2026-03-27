@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/mistral-provider",
+  "name": "@crixly/mistral-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Mistral provider plugin",
+  "description": "Crixly Mistral provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

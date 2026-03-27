@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct ExecHostRequestEvaluatorTests {
     @Test func `validate request rejects empty command`() {

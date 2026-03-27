@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/exa-plugin",
+  "name": "@crixly/exa-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Exa plugin",
+  "description": "Crixly Exa plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

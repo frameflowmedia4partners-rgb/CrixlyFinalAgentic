@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/openshell-sandbox",
+  "name": "@crixly/openshell-sandbox",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw OpenShell sandbox backend",
+  "description": "Crixly OpenShell sandbox backend",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

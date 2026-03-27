@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectGeneratedTokenPersistedToGatewayAuth } from "../../test-support.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 
 const mocks = vi.hoisted(() => ({
-  loadConfig: vi.fn<() => OpenClawConfig>(),
-  ensureGatewayStartupAuth: vi.fn(async ({ cfg }: { cfg: OpenClawConfig }) => ({
+  loadConfig: vi.fn<() => CrixlyConfig>(),
+  ensureGatewayStartupAuth: vi.fn(async ({ cfg }: { cfg: CrixlyConfig }) => ({
     cfg: {
       ...cfg,
       gateway: {
@@ -41,7 +41,7 @@ let ensureBrowserControlAuth: typeof import("./control-auth.js").ensureBrowserCo
 
 describe("ensureBrowserControlAuth", () => {
   const expectExplicitModeSkipsAutoAuth = async (mode: "password" | "none") => {
-    const cfg: OpenClawConfig = {
+    const cfg: CrixlyConfig = {
       gateway: {
         auth: { mode },
       },
@@ -78,7 +78,7 @@ describe("ensureBrowserControlAuth", () => {
   });
 
   it("returns existing auth and skips writes", async () => {
-    const cfg: OpenClawConfig = {
+    const cfg: CrixlyConfig = {
       gateway: {
         auth: {
           token: "already-set",
@@ -94,7 +94,7 @@ describe("ensureBrowserControlAuth", () => {
   });
 
   it("auto-generates and persists a token when auth is missing", async () => {
-    const cfg: OpenClawConfig = {
+    const cfg: CrixlyConfig = {
       browser: {
         enabled: true,
       },
@@ -110,7 +110,7 @@ describe("ensureBrowserControlAuth", () => {
   });
 
   it("skips auto-generation in test env", async () => {
-    const cfg: OpenClawConfig = {
+    const cfg: CrixlyConfig = {
       browser: {
         enabled: true,
       },
@@ -135,7 +135,7 @@ describe("ensureBrowserControlAuth", () => {
   });
 
   it("reuses auth from latest config snapshot", async () => {
-    const cfg: OpenClawConfig = {
+    const cfg: CrixlyConfig = {
       browser: {
         enabled: true,
       },
@@ -158,7 +158,7 @@ describe("ensureBrowserControlAuth", () => {
   });
 
   it("fails when gateway.auth.token SecretRef is unresolved", async () => {
-    const cfg: OpenClawConfig = {
+    const cfg: CrixlyConfig = {
       gateway: {
         auth: {
           mode: "token",

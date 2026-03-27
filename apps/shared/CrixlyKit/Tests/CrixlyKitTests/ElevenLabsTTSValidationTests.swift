@@ -1,5 +1,5 @@
 import XCTest
-@testable import OpenClawKit
+@testable import CrixlyKit
 
 final class ElevenLabsTTSValidationTests: XCTestCase {
     func testValidatedOutputFormatAllowsOnlyMp3Presets() {

@@ -1,9 +1,9 @@
 {
-  "name": "@openclaw/irc",
+  "name": "@crixly/irc",
   "version": "2026.3.26",
-  "description": "OpenClaw IRC channel plugin",
+  "description": "Crixly IRC channel plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],

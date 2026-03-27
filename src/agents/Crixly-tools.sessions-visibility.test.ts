@@ -19,9 +19,9 @@ vi.mock("../config/config.js", async (importOriginal) => {
 
 import "./test-helpers/fast-core-tools.js";
 
-let createOpenClawTools: typeof import("./openclaw-tools.js").createOpenClawTools;
+let createCrixlyTools: typeof import("./crixly-tools.js").createCrixlyTools;
 
-async function loadFreshOpenClawToolsModuleForTest() {
+async function loadFreshCrixlyToolsModuleForTest() {
   vi.resetModules();
   vi.doMock("../gateway/call.js", () => ({
     callGateway: (opts: unknown) => callGatewayMock(opts),
@@ -34,11 +34,11 @@ async function loadFreshOpenClawToolsModuleForTest() {
       resolveGatewayPort: () => 18789,
     };
   });
-  ({ createOpenClawTools } = await import("./openclaw-tools.js"));
+  ({ createCrixlyTools } = await import("./crixly-tools.js"));
 }
 
 function getSessionsHistoryTool(options?: { sandboxed?: boolean }) {
-  const tool = createOpenClawTools({
+  const tool = createCrixlyTools({
     agentSessionKey: "main",
     sandboxed: options?.sandboxed,
   }).find((candidate) => candidate.name === "sessions_history");
@@ -68,7 +68,7 @@ function mockGatewayWithHistory(
 
 describe("sessions tools visibility", () => {
   beforeEach(async () => {
-    await loadFreshOpenClawToolsModuleForTest();
+    await loadFreshCrixlyToolsModuleForTest();
   });
 
   it("defaults to tree visibility (self + spawned) for sessions_history", async () => {

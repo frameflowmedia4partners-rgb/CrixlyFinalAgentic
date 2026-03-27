@@ -1,4 +1,4 @@
-import type { GatewayRequestHandlerOptions } from "openclaw/plugin-sdk/core";
+import type { GatewayRequestHandlerOptions } from "crixly/plugin-sdk/core";
 import {
   bootstrapMatrixVerification,
   getMatrixVerificationStatus,

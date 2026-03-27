@@ -1,6 +1,6 @@
 import { Command } from "commander";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { registerPluginCliCommands } from "./cli.js";
 import { clearPluginLoaderCache } from "./loader.js";
 import { clearPluginManifestRegistryCache } from "./manifest-registry.js";
@@ -29,7 +29,7 @@ describe("registerPluginCliCommands browser plugin integration", () => {
         plugins: {
           allow: ["browser"],
         },
-      } as OpenClawConfig,
+      } as CrixlyConfig,
       undefined,
       { pluginSdkResolution: "dist" },
     );
@@ -50,7 +50,7 @@ describe("registerPluginCliCommands browser plugin integration", () => {
             },
           },
         },
-      } as OpenClawConfig,
+      } as CrixlyConfig,
       undefined,
       { pluginSdkResolution: "dist" },
     );

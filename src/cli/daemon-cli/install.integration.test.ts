@@ -44,16 +44,16 @@ describe("runDaemonInstall integration", () => {
   beforeAll(async () => {
     envSnapshot = captureEnv([
       "HOME",
-      "OPENCLAW_STATE_DIR",
-      "OPENCLAW_CONFIG_PATH",
-      "OPENCLAW_GATEWAY_TOKEN",
-      "OPENCLAW_GATEWAY_PASSWORD",
+      "CRIXLY_STATE_DIR",
+      "CRIXLY_CONFIG_PATH",
+      "CRIXLY_GATEWAY_TOKEN",
+      "CRIXLY_GATEWAY_PASSWORD",
     ]);
-    tempHome = await makeTempWorkspace("openclaw-daemon-install-int-");
-    configPath = path.join(tempHome, "openclaw.json");
+    tempHome = await makeTempWorkspace("crixly-daemon-install-int-");
+    configPath = path.join(tempHome, "crixly.json");
     process.env.HOME = tempHome;
-    process.env.OPENCLAW_STATE_DIR = tempHome;
-    process.env.OPENCLAW_CONFIG_PATH = configPath;
+    process.env.CRIXLY_STATE_DIR = tempHome;
+    process.env.CRIXLY_CONFIG_PATH = configPath;
   });
 
   afterAll(async () => {
@@ -65,8 +65,8 @@ describe("runDaemonInstall integration", () => {
     vi.clearAllMocks();
     resetRuntimeCapture();
     // Keep these defined-but-empty so dotenv won't repopulate from local .env.
-    process.env.OPENCLAW_GATEWAY_TOKEN = "";
-    process.env.OPENCLAW_GATEWAY_PASSWORD = "";
+    process.env.CRIXLY_GATEWAY_TOKEN = "";
+    process.env.CRIXLY_GATEWAY_PASSWORD = "";
     serviceMock.isLoaded.mockResolvedValue(false);
     await fs.writeFile(configPath, JSON.stringify({}, null, 2));
     clearConfigCache();
@@ -133,6 +133,6 @@ describe("runDaemonInstall integration", () => {
     expect((persistedToken ?? "").length).toBeGreaterThan(0);
 
     const installEnv = serviceMock.install.mock.calls[0]?.[0]?.environment;
-    expect(installEnv?.OPENCLAW_GATEWAY_TOKEN).toBeUndefined();
+    expect(installEnv?.CRIXLY_GATEWAY_TOKEN).toBeUndefined();
   });
 });

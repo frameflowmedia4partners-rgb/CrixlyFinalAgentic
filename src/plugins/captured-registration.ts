@@ -3,14 +3,14 @@ import type {
   CliBackendPlugin,
   ImageGenerationProviderPlugin,
   MediaUnderstandingProviderPlugin,
-  OpenClawPluginApi,
+  CrixlyPluginApi,
   ProviderPlugin,
   SpeechProviderPlugin,
   WebSearchProviderPlugin,
 } from "./types.js";
 
 export type CapturedPluginRegistration = {
-  api: OpenClawPluginApi;
+  api: CrixlyPluginApi;
   providers: ProviderPlugin[];
   cliBackends: CliBackendPlugin[];
   speechProviders: SpeechProviderPlugin[];
@@ -60,12 +60,12 @@ export function createCapturedPluginRegistration(): CapturedPluginRegistration {
         tools.push(tool);
       },
       registerMemoryEmbeddingProvider() {},
-    } as unknown as OpenClawPluginApi,
+    } as unknown as CrixlyPluginApi,
   };
 }
 
 export function capturePluginRegistration(params: {
-  register(api: OpenClawPluginApi): void;
+  register(api: CrixlyPluginApi): void;
 }): CapturedPluginRegistration {
   const captured = createCapturedPluginRegistration();
   params.register(captured.api);

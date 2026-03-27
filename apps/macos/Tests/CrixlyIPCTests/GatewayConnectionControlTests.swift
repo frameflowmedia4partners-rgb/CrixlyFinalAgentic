@@ -1,8 +1,8 @@
 import Foundation
-import OpenClawKit
+import CrixlyKit
 import Testing
-@testable import OpenClaw
-@testable import OpenClawIPC
+@testable import Crixly
+@testable import CrixlyIPC
 
 private final class FakeWebSocketTask: WebSocketTasking, @unchecked Sendable {
     var state: URLSessionTask.State = .running

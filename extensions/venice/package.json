@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/venice-provider",
+  "name": "@crixly/venice-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Venice provider plugin",
+  "description": "Crixly Venice provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

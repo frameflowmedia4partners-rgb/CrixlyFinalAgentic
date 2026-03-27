@@ -3,7 +3,7 @@ import {
   withBundledPluginEnablementCompat,
   withBundledPluginVitestCompat,
 } from "./bundled-compat.js";
-import { loadOpenClawPlugins, type PluginLoadOptions } from "./loader.js";
+import { loadCrixlyPlugins, type PluginLoadOptions } from "./loader.js";
 
 const log = createSubsystemLogger("plugins");
 
@@ -27,7 +27,7 @@ export function loadBundledCapabilityRuntimeRegistry(params: {
   env?: PluginLoadOptions["env"];
   pluginSdkResolution?: PluginLoadOptions["pluginSdkResolution"];
 }) {
-  return loadOpenClawPlugins({
+  return loadCrixlyPlugins({
     config: buildBundledCapabilityRuntimeConfig(params.pluginIds, params.env),
     env: params.env,
     onlyPluginIds: [...params.pluginIds],

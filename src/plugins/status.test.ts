@@ -10,7 +10,7 @@ import {
 } from "./status.test-helpers.js";
 
 const loadConfigMock = vi.fn();
-const loadOpenClawPluginsMock = vi.fn();
+const loadCrixlyPluginsMock = vi.fn();
 const resolveBundledProviderCompatPluginIdsMock = vi.fn();
 const withBundledPluginAllowlistCompatMock = vi.fn();
 let buildPluginStatusReport: typeof import("./status.js").buildPluginStatusReport;
@@ -26,7 +26,7 @@ vi.mock("../config/config.js", () => ({
 }));
 
 vi.mock("./loader.js", () => ({
-  loadOpenClawPlugins: (...args: unknown[]) => loadOpenClawPluginsMock(...args),
+  loadCrixlyPlugins: (...args: unknown[]) => loadCrixlyPluginsMock(...args),
 }));
 
 vi.mock("./providers.js", () => ({
@@ -49,7 +49,7 @@ vi.mock("../agents/workspace.js", () => ({
 }));
 
 function setPluginLoadResult(overrides: Partial<ReturnType<typeof createPluginLoadResult>>) {
-  loadOpenClawPluginsMock.mockReturnValue(
+  loadCrixlyPluginsMock.mockReturnValue(
     createPluginLoadResult({
       plugins: [],
       ...overrides,
@@ -61,7 +61,7 @@ describe("buildPluginStatusReport", () => {
   beforeEach(async () => {
     vi.resetModules();
     loadConfigMock.mockReset();
-    loadOpenClawPluginsMock.mockReset();
+    loadCrixlyPluginsMock.mockReset();
     resolveBundledProviderCompatPluginIdsMock.mockReset();
     withBundledPluginAllowlistCompatMock.mockReset();
     loadConfigMock.mockReturnValue({});
@@ -82,7 +82,7 @@ describe("buildPluginStatusReport", () => {
   });
 
   it("forwards an explicit env to plugin loading", () => {
-    const env = { HOME: "/tmp/openclaw-home" } as NodeJS.ProcessEnv;
+    const env = { HOME: "/tmp/crixly-home" } as NodeJS.ProcessEnv;
 
     buildPluginStatusReport({
       config: {},
@@ -90,7 +90,7 @@ describe("buildPluginStatusReport", () => {
       env,
     });
 
-    expect(loadOpenClawPluginsMock).toHaveBeenCalledWith(
+    expect(loadCrixlyPluginsMock).toHaveBeenCalledWith(
       expect.objectContaining({
         config: {},
         workspaceDir: "/workspace",
@@ -112,7 +112,7 @@ describe("buildPluginStatusReport", () => {
       config,
       pluginIds: ["anthropic", "openai"],
     });
-    expect(loadOpenClawPluginsMock).toHaveBeenCalledWith(
+    expect(loadCrixlyPluginsMock).toHaveBeenCalledWith(
       expect.objectContaining({ config: compatConfig }),
     );
   });
@@ -134,7 +134,7 @@ describe("buildPluginStatusReport", () => {
     const report = buildPluginStatusReport({
       config: {},
       env: {
-        OPENCLAW_VERSION: "2026.3.23-1",
+        CRIXLY_VERSION: "2026.3.23-1",
       } as NodeJS.ProcessEnv,
     });
 

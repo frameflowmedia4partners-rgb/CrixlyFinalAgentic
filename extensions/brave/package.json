@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/brave-plugin",
+  "name": "@crixly/brave-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Brave plugin",
+  "description": "Crixly Brave plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

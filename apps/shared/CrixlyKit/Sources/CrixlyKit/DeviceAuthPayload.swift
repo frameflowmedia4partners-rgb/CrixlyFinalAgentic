@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawProtocol
+import CrixlyProtocol
 
 public enum GatewayDeviceAuthPayload {
     public static func buildV3(
@@ -58,7 +58,7 @@ public enum GatewayDeviceAuthPayload {
         payload: String,
         identity: DeviceIdentity,
         signedAtMs: Int,
-        nonce: String) -> [String: OpenClawProtocol.AnyCodable]?
+        nonce: String) -> [String: CrixlyProtocol.AnyCodable]?
     {
         guard let signature = DeviceIdentityStore.signPayload(payload, identity: identity),
               let publicKey = DeviceIdentityStore.publicKeyBase64Url(identity)
@@ -66,11 +66,11 @@ public enum GatewayDeviceAuthPayload {
             return nil
         }
         return [
-            "id": OpenClawProtocol.AnyCodable(identity.deviceId),
-            "publicKey": OpenClawProtocol.AnyCodable(publicKey),
-            "signature": OpenClawProtocol.AnyCodable(signature),
-            "signedAt": OpenClawProtocol.AnyCodable(signedAtMs),
-            "nonce": OpenClawProtocol.AnyCodable(nonce),
+            "id": CrixlyProtocol.AnyCodable(identity.deviceId),
+            "publicKey": CrixlyProtocol.AnyCodable(publicKey),
+            "signature": CrixlyProtocol.AnyCodable(signature),
+            "signedAt": CrixlyProtocol.AnyCodable(signedAtMs),
+            "nonce": CrixlyProtocol.AnyCodable(nonce),
         ]
     }
 }

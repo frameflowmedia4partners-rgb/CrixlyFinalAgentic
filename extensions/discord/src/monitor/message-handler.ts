@@ -2,10 +2,10 @@ import type { Client } from "@buape/carbon";
 import {
   createChannelInboundDebouncer,
   shouldDebounceTextInbound,
-} from "openclaw/plugin-sdk/channel-inbound";
-import { resolveOpenProviderRuntimeGroupPolicy } from "openclaw/plugin-sdk/config-runtime";
-import { createDedupeCache } from "openclaw/plugin-sdk/infra-runtime";
-import { danger } from "openclaw/plugin-sdk/runtime-env";
+} from "crixly/plugin-sdk/channel-inbound";
+import { resolveOpenProviderRuntimeGroupPolicy } from "crixly/plugin-sdk/config-runtime";
+import { createDedupeCache } from "crixly/plugin-sdk/infra-runtime";
+import { danger } from "crixly/plugin-sdk/runtime-env";
 import { buildDiscordInboundJob } from "./inbound-job.js";
 import {
   createDiscordInboundWorker,

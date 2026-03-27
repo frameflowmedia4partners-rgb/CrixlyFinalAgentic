@@ -1,24 +1,24 @@
 {
-  "name": "@openclaw/googlechat",
+  "name": "@crixly/googlechat",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Google Chat channel plugin",
+  "description": "Crixly Google Chat channel plugin",
   "type": "module",
   "dependencies": {
     "google-auth-library": "^10.6.2"
   },
   "devDependencies": {
-    "openclaw": "workspace:*"
+    "crixly": "workspace:*"
   },
   "peerDependencies": {
-    "openclaw": ">=2026.3.26"
+    "crixly": ">=2026.3.26"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "crixly": {
       "optional": true
     }
   },
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],
@@ -38,7 +38,7 @@
       "order": 55
     },
     "install": {
-      "npmSpec": "@openclaw/googlechat",
+      "npmSpec": "@crixly/googlechat",
       "localPath": "extensions/googlechat",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.3.26"

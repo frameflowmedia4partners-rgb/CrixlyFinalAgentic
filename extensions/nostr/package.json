@@ -1,23 +1,23 @@
 {
-  "name": "@openclaw/nostr",
+  "name": "@crixly/nostr",
   "version": "2026.3.26",
-  "description": "OpenClaw Nostr channel plugin for NIP-04 encrypted DMs",
+  "description": "Crixly Nostr channel plugin for NIP-04 encrypted DMs",
   "type": "module",
   "dependencies": {
     "nostr-tools": "^2.23.3"
   },
   "devDependencies": {
-    "openclaw": "workspace:*"
+    "crixly": "workspace:*"
   },
   "peerDependencies": {
-    "openclaw": ">=2026.3.26"
+    "crixly": ">=2026.3.26"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "crixly": {
       "optional": true
     }
   },
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],
@@ -33,7 +33,7 @@
       "quickstartAllowFrom": true
     },
     "install": {
-      "npmSpec": "@openclaw/nostr",
+      "npmSpec": "@crixly/nostr",
       "localPath": "extensions/nostr",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.3.26"

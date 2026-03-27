@@ -1,13 +1,13 @@
-import { buildDmGroupAccountAllowlistAdapter } from "openclaw/plugin-sdk/allowlist-config-edit";
-import { createChatChannelPlugin } from "openclaw/plugin-sdk/core";
-import { buildPassiveProbedChannelStatusSummary } from "openclaw/plugin-sdk/extension-shared";
-import { createLazyRuntimeModule } from "openclaw/plugin-sdk/lazy-runtime";
-import { resolveOutboundSendDep } from "openclaw/plugin-sdk/outbound-runtime";
-import { buildOutboundBaseSessionKey, type RoutePeer } from "openclaw/plugin-sdk/routing";
+import { buildDmGroupAccountAllowlistAdapter } from "crixly/plugin-sdk/allowlist-config-edit";
+import { createChatChannelPlugin } from "crixly/plugin-sdk/core";
+import { buildPassiveProbedChannelStatusSummary } from "crixly/plugin-sdk/extension-shared";
+import { createLazyRuntimeModule } from "crixly/plugin-sdk/lazy-runtime";
+import { resolveOutboundSendDep } from "crixly/plugin-sdk/outbound-runtime";
+import { buildOutboundBaseSessionKey, type RoutePeer } from "crixly/plugin-sdk/routing";
 import {
   createComputedAccountStatusAdapter,
   createDefaultChannelRuntimeState,
-} from "openclaw/plugin-sdk/status-helpers";
+} from "crixly/plugin-sdk/status-helpers";
 import {
   collectStatusIssuesFromLastError,
   DEFAULT_ACCOUNT_ID,
@@ -185,7 +185,7 @@ export const imessagePlugin: ChannelPlugin<ResolvedIMessageAccount, IMessageProb
     pairing: {
       text: {
         idLabel: "imessageSenderId",
-        message: "OpenClaw: your access has been approved.",
+        message: "Crixly: your access has been approved.",
         notify: async ({ id }) =>
           await (await loadIMessageChannelRuntime()).notifyIMessageApproval(id),
       },

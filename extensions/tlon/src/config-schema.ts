@@ -1,5 +1,5 @@
-import { buildChannelConfigSchema } from "openclaw/plugin-sdk/core";
-import { z } from "openclaw/plugin-sdk/zod";
+import { buildChannelConfigSchema } from "crixly/plugin-sdk/core";
+import { z } from "crixly/plugin-sdk/zod";
 
 const ShipSchema = z.string().min(1);
 const ChannelNestSchema = z.string().min(1);

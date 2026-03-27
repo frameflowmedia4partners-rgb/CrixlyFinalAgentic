@@ -8,10 +8,10 @@ import {
 
 describe("pairing file helpers", () => {
   it("resolves pairing file paths from explicit base dirs", () => {
-    expect(resolvePairingPaths("/tmp/openclaw-state", "devices")).toEqual({
-      dir: path.join("/tmp/openclaw-state", "devices"),
-      pendingPath: path.join("/tmp/openclaw-state", "devices", "pending.json"),
-      pairedPath: path.join("/tmp/openclaw-state", "devices", "paired.json"),
+    expect(resolvePairingPaths("/tmp/crixly-state", "devices")).toEqual({
+      dir: path.join("/tmp/crixly-state", "devices"),
+      pendingPath: path.join("/tmp/crixly-state", "devices", "pending.json"),
+      pairedPath: path.join("/tmp/crixly-state", "devices", "paired.json"),
     });
   });
 

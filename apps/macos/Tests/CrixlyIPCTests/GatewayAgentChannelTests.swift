@@ -1,5 +1,5 @@
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct GatewayAgentChannelTests {
     @Test func `should deliver blocks web chat`() {

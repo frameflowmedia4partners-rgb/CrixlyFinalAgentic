@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 @Suite(.serialized)
 struct ExecApprovalsStoreRefactorTests {
@@ -8,10 +8,10 @@ struct ExecApprovalsStoreRefactorTests {
         _ body: @escaping @Sendable (URL) async throws -> Void) async throws
     {
         let stateDir = FileManager().temporaryDirectory
-            .appendingPathComponent("openclaw-state-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("Crixly-state-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager().removeItem(at: stateDir) }
 
-        try await TestIsolation.withEnvValues(["OPENCLAW_STATE_DIR": stateDir.path]) {
+        try await TestIsolation.withEnvValues(["Crixly_STATE_DIR": stateDir.path]) {
             try await body(stateDir)
         }
     }

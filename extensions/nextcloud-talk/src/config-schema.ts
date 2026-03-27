@@ -1,5 +1,5 @@
-import { requireChannelOpenAllowFrom } from "openclaw/plugin-sdk/extension-shared";
-import { z } from "openclaw/plugin-sdk/zod";
+import { requireChannelOpenAllowFrom } from "crixly/plugin-sdk/extension-shared";
+import { z } from "crixly/plugin-sdk/zod";
 import {
   BlockStreamingCoalesceSchema,
   DmConfigSchema,

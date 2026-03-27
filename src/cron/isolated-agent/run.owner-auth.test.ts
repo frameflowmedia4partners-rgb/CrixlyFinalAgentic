@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import "../../agents/test-helpers/fast-coding-tools.js";
-import { createOpenClawCodingTools } from "../../agents/pi-tools.js";
+import { createCrixlyCodingTools } from "../../agents/pi-tools.js";
 import {
   loadRunCronIsolatedAgentTurn,
   resetRunCronIsolatedAgentTurnHarness,
@@ -34,8 +34,8 @@ describe("runCronIsolatedAgentTurn owner auth", () => {
   let previousFastTestEnv: string | undefined;
 
   beforeEach(() => {
-    previousFastTestEnv = process.env.OPENCLAW_TEST_FAST;
-    vi.stubEnv("OPENCLAW_TEST_FAST", "1");
+    previousFastTestEnv = process.env.CRIXLY_TEST_FAST;
+    vi.stubEnv("CRIXLY_TEST_FAST", "1");
     resetRunCronIsolatedAgentTurnHarness();
     resolveDeliveryTargetMock.mockResolvedValue({
       channel: "telegram",
@@ -52,10 +52,10 @@ describe("runCronIsolatedAgentTurn owner auth", () => {
   afterEach(() => {
     if (previousFastTestEnv == null) {
       vi.unstubAllEnvs();
-      delete process.env.OPENCLAW_TEST_FAST;
+      delete process.env.CRIXLY_TEST_FAST;
       return;
     }
-    vi.stubEnv("OPENCLAW_TEST_FAST", previousFastTestEnv);
+    vi.stubEnv("CRIXLY_TEST_FAST", previousFastTestEnv);
   });
 
   it(
@@ -68,7 +68,7 @@ describe("runCronIsolatedAgentTurn owner auth", () => {
       const senderIsOwner = runEmbeddedPiAgentMock.mock.calls[0]?.[0]?.senderIsOwner;
       expect(senderIsOwner).toBe(true);
 
-      const toolNames = createOpenClawCodingTools({ senderIsOwner }).map(
+      const toolNames = createCrixlyCodingTools({ senderIsOwner }).map(
         (tool: { name: string }) => tool.name,
       );
       expect(toolNames).toContain("cron");

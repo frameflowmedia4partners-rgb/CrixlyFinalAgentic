@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { CrixlyConfig } from "../../config/config.js";
 import { getRegisteredMemoryEmbeddingProvider } from "../memory-embedding-providers.js";
 import { createPluginRegistry, type PluginRecord } from "../registry.js";
 import type { PluginRuntime } from "../runtime/types.js";
 import { createPluginRecord } from "../status.test-helpers.js";
-import type { OpenClawPluginApi } from "../types.js";
+import type { CrixlyPluginApi } from "../types.js";
 
 function registerTestPlugin(params: {
   registry: ReturnType<typeof createPluginRegistry>;
-  config: OpenClawConfig;
+  config: CrixlyConfig;
   record: PluginRecord;
-  register(api: OpenClawPluginApi): void;
+  register(api: CrixlyPluginApi): void;
 }) {
   params.registry.registry.plugins.push(params.record);
   params.register(
@@ -22,7 +22,7 @@ function registerTestPlugin(params: {
 
 describe("memory embedding provider registration", () => {
   it("only allows memory plugins to register adapters", () => {
-    const config = {} as OpenClawConfig;
+    const config = {} as CrixlyConfig;
     const registry = createPluginRegistry({
       logger: {
         info() {},
@@ -61,7 +61,7 @@ describe("memory embedding provider registration", () => {
   });
 
   it("records the owning memory plugin id for registered adapters", () => {
-    const config = {} as OpenClawConfig;
+    const config = {} as CrixlyConfig;
     const registry = createPluginRegistry({
       logger: {
         info() {},

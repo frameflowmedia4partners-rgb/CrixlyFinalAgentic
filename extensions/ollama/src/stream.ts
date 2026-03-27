@@ -9,18 +9,18 @@ import type {
   Usage,
 } from "@mariozechner/pi-ai";
 import { createAssistantMessageEventStream, streamSimple } from "@mariozechner/pi-ai";
-import { isNonSecretApiKeyMarker } from "openclaw/plugin-sdk/agent-runtime";
+import { isNonSecretApiKeyMarker } from "crixly/plugin-sdk/agent-runtime";
 import type {
-  OpenClawConfig,
+  CrixlyConfig,
   ProviderRuntimeModel,
   ProviderWrapStreamFnContext,
-} from "openclaw/plugin-sdk/plugin-entry";
-import { DEFAULT_CONTEXT_TOKENS, normalizeProviderId } from "openclaw/plugin-sdk/provider-models";
+} from "crixly/plugin-sdk/plugin-entry";
+import { DEFAULT_CONTEXT_TOKENS, normalizeProviderId } from "crixly/plugin-sdk/provider-models";
 import {
   createMoonshotThinkingWrapper,
   resolveMoonshotThinkingType,
-} from "openclaw/plugin-sdk/provider-stream";
-import { createSubsystemLogger } from "openclaw/plugin-sdk/runtime";
+} from "crixly/plugin-sdk/provider-stream";
+import { createSubsystemLogger } from "crixly/plugin-sdk/runtime";
 import { OLLAMA_DEFAULT_BASE_URL } from "./defaults.js";
 
 const log = createSubsystemLogger("ollama-stream");
@@ -43,7 +43,7 @@ export function resolveOllamaBaseUrlForRun(params: {
 }
 
 function resolveConfiguredOllamaProviderConfig(params: {
-  config?: OpenClawConfig;
+  config?: CrixlyConfig;
   providerId?: string;
 }) {
   const providerId = params.providerId?.trim();
@@ -103,7 +103,7 @@ export function isOllamaCompatProvider(model: {
 }
 
 export function resolveOllamaCompatNumCtxEnabled(params: {
-  config?: OpenClawConfig;
+  config?: CrixlyConfig;
   providerId?: string;
 }): boolean {
   return resolveConfiguredOllamaProviderConfig(params)?.injectNumCtxForOpenAICompat ?? true;
@@ -111,7 +111,7 @@ export function resolveOllamaCompatNumCtxEnabled(params: {
 
 export function shouldInjectOllamaCompatNumCtx(params: {
   model: { api?: string; provider?: string; baseUrl?: string };
-  config?: OpenClawConfig;
+  config?: CrixlyConfig;
   providerId?: string;
 }): boolean {
   if (params.model.api !== "openai-completions") {

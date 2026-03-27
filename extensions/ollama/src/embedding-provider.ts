@@ -1,15 +1,15 @@
-import { resolveEnvApiKey } from "openclaw/plugin-sdk/agent-runtime";
+import { resolveEnvApiKey } from "crixly/plugin-sdk/agent-runtime";
 import {
   fetchWithSsrFGuard,
   formatErrorMessage,
   type SsrFPolicy,
-} from "openclaw/plugin-sdk/infra-runtime";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/provider-auth";
-import { normalizeOptionalSecretInput } from "openclaw/plugin-sdk/provider-auth";
+} from "crixly/plugin-sdk/infra-runtime";
+import type { CrixlyConfig } from "crixly/plugin-sdk/provider-auth";
+import { normalizeOptionalSecretInput } from "crixly/plugin-sdk/provider-auth";
 import {
   hasConfiguredSecretInput,
   normalizeResolvedSecretInputString,
-} from "openclaw/plugin-sdk/secret-input";
+} from "crixly/plugin-sdk/secret-input";
 import { resolveOllamaApiBase } from "./provider-models.js";
 
 export type OllamaEmbeddingProvider = {
@@ -21,7 +21,7 @@ export type OllamaEmbeddingProvider = {
 };
 
 type OllamaEmbeddingOptions = {
-  config: OpenClawConfig;
+  config: CrixlyConfig;
   agentDir?: string;
   provider?: string;
   remote?: {

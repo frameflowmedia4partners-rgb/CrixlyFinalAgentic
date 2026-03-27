@@ -1,5 +1,5 @@
-import type { ProviderNormalizeResolvedModelContext } from "openclaw/plugin-sdk/core";
-import type { ModelProviderConfig, ProviderPlugin } from "openclaw/plugin-sdk/provider-models";
+import type { ProviderNormalizeResolvedModelContext } from "crixly/plugin-sdk/core";
+import type { ModelProviderConfig, ProviderPlugin } from "crixly/plugin-sdk/provider-models";
 import { apiKeyAuthMethod, entraIdAuthMethod } from "./auth.js";
 import { prepareFoundryRuntimeAuth } from "./runtime.js";
 import {

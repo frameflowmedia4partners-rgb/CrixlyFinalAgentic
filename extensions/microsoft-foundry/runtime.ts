@@ -1,5 +1,5 @@
-import type { ProviderPrepareRuntimeAuthContext } from "openclaw/plugin-sdk/core";
-import { ensureAuthProfileStore } from "openclaw/plugin-sdk/provider-auth";
+import type { ProviderPrepareRuntimeAuthContext } from "crixly/plugin-sdk/core";
+import { ensureAuthProfileStore } from "crixly/plugin-sdk/provider-auth";
 import { getAccessTokenResultAsync } from "./cli.js";
 import {
   type CachedTokenEntry,

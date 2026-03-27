@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestPluginApi } from "../../../test/helpers/extensions/plugin-api.js";
 import { createPluginRuntimeMock } from "../../../test/helpers/extensions/plugin-runtime-mock.js";
-import type { OpenClawPluginApi } from "../runtime-api.js";
+import type { CrixlyPluginApi } from "../runtime-api.js";
 import { registerFeishuChatTools } from "./chat.js";
 
 const createFeishuClientMock = vi.hoisted(() => vi.fn());
@@ -15,9 +15,9 @@ vi.mock("./client.js", () => ({
 
 describe("registerFeishuChatTools", () => {
   function createChatToolApi(params: {
-    config: OpenClawPluginApi["config"];
-    registerTool: OpenClawPluginApi["registerTool"];
-  }): OpenClawPluginApi {
+    config: CrixlyPluginApi["config"];
+    registerTool: CrixlyPluginApi["registerTool"];
+  }): CrixlyPluginApi {
     return createTestPluginApi({
       id: "feishu-test",
       name: "Feishu Test",

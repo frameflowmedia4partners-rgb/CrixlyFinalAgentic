@@ -5,21 +5,21 @@ import path from "node:path";
 import type { Readable } from "node:stream";
 import { ChannelType, type Client, ReadyListener } from "@buape/carbon";
 import type { VoicePlugin } from "@buape/carbon/voice";
-import { resolveAgentDir } from "openclaw/plugin-sdk/agent-runtime";
-import { agentCommandFromIngress } from "openclaw/plugin-sdk/agent-runtime";
-import { resolveTtsConfig, type ResolvedTtsConfig } from "openclaw/plugin-sdk/agent-runtime";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import { isDangerousNameMatchingEnabled } from "openclaw/plugin-sdk/config-runtime";
-import type { DiscordAccountConfig, TtsConfig } from "openclaw/plugin-sdk/config-runtime";
-import { formatErrorMessage } from "openclaw/plugin-sdk/infra-runtime";
-import { resolvePreferredOpenClawTmpDir } from "openclaw/plugin-sdk/infra-runtime";
-import { transcribeAudioFile } from "openclaw/plugin-sdk/media-understanding-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { createSubsystemLogger } from "openclaw/plugin-sdk/runtime-env";
-import type { RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
-import { parseTtsDirectives } from "openclaw/plugin-sdk/speech";
-import { textToSpeech } from "openclaw/plugin-sdk/speech-runtime";
+import { resolveAgentDir } from "crixly/plugin-sdk/agent-runtime";
+import { agentCommandFromIngress } from "crixly/plugin-sdk/agent-runtime";
+import { resolveTtsConfig, type ResolvedTtsConfig } from "crixly/plugin-sdk/agent-runtime";
+import type { CrixlyConfig } from "crixly/plugin-sdk/config-runtime";
+import { isDangerousNameMatchingEnabled } from "crixly/plugin-sdk/config-runtime";
+import type { DiscordAccountConfig, TtsConfig } from "crixly/plugin-sdk/config-runtime";
+import { formatErrorMessage } from "crixly/plugin-sdk/infra-runtime";
+import { resolvePreferredCrixlyTmpDir } from "crixly/plugin-sdk/infra-runtime";
+import { transcribeAudioFile } from "crixly/plugin-sdk/media-understanding-runtime";
+import { resolveAgentRoute } from "crixly/plugin-sdk/routing";
+import { logVerbose, shouldLogVerbose } from "crixly/plugin-sdk/runtime-env";
+import { createSubsystemLogger } from "crixly/plugin-sdk/runtime-env";
+import type { RuntimeEnv } from "crixly/plugin-sdk/runtime-env";
+import { parseTtsDirectives } from "crixly/plugin-sdk/speech";
+import { textToSpeech } from "crixly/plugin-sdk/speech-runtime";
 import { formatMention } from "../mentions.js";
 import { resolveDiscordOwnerAccess } from "../monitor/allow-list.js";
 import { formatDiscordUserTag } from "../monitor/format.js";
@@ -100,8 +100,8 @@ function mergeTtsConfig(base: TtsConfig, override?: TtsConfig): TtsConfig {
   };
 }
 
-function resolveVoiceTtsConfig(params: { cfg: OpenClawConfig; override?: TtsConfig }): {
-  cfg: OpenClawConfig;
+function resolveVoiceTtsConfig(params: { cfg: CrixlyConfig; override?: TtsConfig }): {
+  cfg: CrixlyConfig;
   resolved: ResolvedTtsConfig;
 } {
   if (!params.override) {
@@ -199,7 +199,7 @@ function estimateDurationSeconds(pcm: Buffer): number {
 }
 
 async function writeWavFile(pcm: Buffer): Promise<{ path: string; durationSeconds: number }> {
-  const tempDir = await fs.mkdtemp(path.join(resolvePreferredOpenClawTmpDir(), "discord-voice-"));
+  const tempDir = await fs.mkdtemp(path.join(resolvePreferredCrixlyTmpDir(), "discord-voice-"));
   const filePath = path.join(tempDir, `segment-${randomUUID()}.wav`);
   const wav = buildWavBuffer(pcm);
   await fs.writeFile(filePath, wav);
@@ -219,7 +219,7 @@ function scheduleTempCleanup(tempDir: string, delayMs: number = 30 * 60 * 1000):
 }
 
 async function transcribeAudio(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   agentId: string;
   filePath: string;
 }): Promise<string | undefined> {
@@ -251,7 +251,7 @@ export class DiscordVoiceManager {
   constructor(
     private params: {
       client: Client;
-      cfg: OpenClawConfig;
+      cfg: CrixlyConfig;
       discordConfig: DiscordAccountConfig;
       accountId: string;
       runtime: RuntimeEnv;

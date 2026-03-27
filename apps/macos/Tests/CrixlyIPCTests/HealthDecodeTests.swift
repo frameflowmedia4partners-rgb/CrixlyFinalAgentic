@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct HealthDecodeTests {
     private let sampleJSON: String = // minimal but complete payload

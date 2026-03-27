@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/xai-plugin",
+  "name": "@crixly/xai-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw xAI plugin",
+  "description": "Crixly xAI plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

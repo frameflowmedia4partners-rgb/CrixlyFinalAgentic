@@ -81,7 +81,7 @@ describe("installPluginFromClawHub", () => {
     installPluginFromArchiveMock.mockResolvedValue({
       ok: true,
       pluginId: "demo",
-      targetDir: "/tmp/openclaw/plugins/demo",
+      targetDir: "/tmp/crixly/plugins/demo",
       version: "2026.3.22",
     });
   });
@@ -141,7 +141,7 @@ describe("installPluginFromClawHub", () => {
       ok: false,
       code: CLAWHUB_INSTALL_ERROR_CODE.INCOMPATIBLE_PLUGIN_API,
       error:
-        'Plugin "demo" requires plugin API >=2026.3.22, but this OpenClaw runtime exposes 2026.3.21.',
+        'Plugin "demo" requires plugin API >=2026.3.22, but this Crixly runtime exposes 2026.3.21.',
     });
   });
 
@@ -161,7 +161,7 @@ describe("installPluginFromClawHub", () => {
     await expect(installPluginFromClawHub({ spec: "clawhub:calendar" })).resolves.toMatchObject({
       ok: false,
       code: CLAWHUB_INSTALL_ERROR_CODE.SKILL_PACKAGE,
-      error: '"calendar" is a skill. Use "openclaw skills install calendar" instead.',
+      error: '"calendar" is a skill. Use "crixly skills install calendar" instead.',
     });
   });
 

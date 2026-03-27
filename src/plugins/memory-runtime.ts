@@ -1,18 +1,18 @@
-import type { OpenClawConfig } from "../config/config.js";
-import { loadOpenClawPlugins } from "./loader.js";
+import type { CrixlyConfig } from "../config/config.js";
+import { loadCrixlyPlugins } from "./loader.js";
 import { getMemoryRuntime } from "./memory-state.js";
 
-function ensureMemoryRuntime(cfg?: OpenClawConfig) {
+function ensureMemoryRuntime(cfg?: CrixlyConfig) {
   const current = getMemoryRuntime();
   if (current || !cfg) {
     return current;
   }
-  loadOpenClawPlugins({ config: cfg });
+  loadCrixlyPlugins({ config: cfg });
   return getMemoryRuntime();
 }
 
 export async function getActiveMemorySearchManager(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   agentId: string;
   purpose?: "default" | "status";
 }) {
@@ -23,11 +23,11 @@ export async function getActiveMemorySearchManager(params: {
   return await runtime.getMemorySearchManager(params);
 }
 
-export function resolveActiveMemoryBackendConfig(params: { cfg: OpenClawConfig; agentId: string }) {
+export function resolveActiveMemoryBackendConfig(params: { cfg: CrixlyConfig; agentId: string }) {
   return ensureMemoryRuntime(params.cfg)?.resolveMemoryBackendConfig(params) ?? null;
 }
 
-export async function closeActiveMemorySearchManagers(cfg?: OpenClawConfig): Promise<void> {
+export async function closeActiveMemorySearchManagers(cfg?: CrixlyConfig): Promise<void> {
   const runtime = ensureMemoryRuntime(cfg);
   await runtime?.closeAllMemorySearchManagers?.();
 }

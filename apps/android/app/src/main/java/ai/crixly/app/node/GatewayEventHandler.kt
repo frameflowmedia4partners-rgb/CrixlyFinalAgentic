@@ -1,7 +1,7 @@
-package ai.openclaw.app.node
+package ai.crixly.app.node
 
-import ai.openclaw.app.SecurePrefs
-import ai.openclaw.app.gateway.GatewaySession
+import ai.crixly.app.SecurePrefs
+import ai.crixly.app.gateway.GatewaySession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

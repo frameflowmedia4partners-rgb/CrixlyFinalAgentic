@@ -3,8 +3,8 @@ import { startLazyPluginServiceModule } from "./lazy-service-module.js";
 
 describe("startLazyPluginServiceModule", () => {
   afterEach(() => {
-    delete process.env.OPENCLAW_LAZY_SERVICE_SKIP;
-    delete process.env.OPENCLAW_LAZY_SERVICE_OVERRIDE;
+    delete process.env.CRIXLY_LAZY_SERVICE_SKIP;
+    delete process.env.CRIXLY_LAZY_SERVICE_OVERRIDE;
   });
 
   it("starts the default module and returns its stop hook", async () => {
@@ -27,11 +27,11 @@ describe("startLazyPluginServiceModule", () => {
   });
 
   it("honors skip env before loading the module", async () => {
-    process.env.OPENCLAW_LAZY_SERVICE_SKIP = "1";
+    process.env.CRIXLY_LAZY_SERVICE_SKIP = "1";
     const loadDefaultModule = vi.fn(async () => ({ startDefault: vi.fn(async () => {}) }));
 
     const handle = await startLazyPluginServiceModule({
-      skipEnvVar: "OPENCLAW_LAZY_SERVICE_SKIP",
+      skipEnvVar: "CRIXLY_LAZY_SERVICE_SKIP",
       loadDefaultModule,
       startExportNames: ["startDefault"],
     });
@@ -41,12 +41,12 @@ describe("startLazyPluginServiceModule", () => {
   });
 
   it("uses the override module when configured", async () => {
-    process.env.OPENCLAW_LAZY_SERVICE_OVERRIDE = "virtual:service";
+    process.env.CRIXLY_LAZY_SERVICE_OVERRIDE = "virtual:service";
     const start = vi.fn(async () => {});
     const loadOverrideModule = vi.fn(async () => ({ startOverride: start }));
 
     await startLazyPluginServiceModule({
-      overrideEnvVar: "OPENCLAW_LAZY_SERVICE_OVERRIDE",
+      overrideEnvVar: "CRIXLY_LAZY_SERVICE_OVERRIDE",
       loadDefaultModule: async () => ({ startDefault: vi.fn(async () => {}) }),
       loadOverrideModule,
       startExportNames: ["startOverride", "startDefault"],

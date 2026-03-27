@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawKit
+import CrixlyKit
 
 struct TailscaleServeGatewayBeacon: Equatable {
     var displayName: String

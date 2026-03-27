@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/vercel-ai-gateway-provider",
+  "name": "@crixly/vercel-ai-gateway-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Vercel AI Gateway provider plugin",
+  "description": "Crixly Vercel AI Gateway provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,4 +1,4 @@
-package ai.openclaw.app
+package ai.crixly.app
 
 enum class CameraHudKind {
   Photo,

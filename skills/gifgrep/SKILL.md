@@ -4,7 +4,7 @@ description: Search GIF providers with CLI/TUI, download results, and extract st
 homepage: https://gifgrep.com
 metadata:
   {
-    "openclaw":
+    "Crixly":
       {
         "emoji": "🧲",
         "requires": { "bins": ["gifgrep"] },

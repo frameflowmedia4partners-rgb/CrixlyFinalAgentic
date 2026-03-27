@@ -1,11 +1,11 @@
-import { formatCliCommand } from "openclaw/plugin-sdk/cli-runtime";
-import { parseDurationMs } from "openclaw/plugin-sdk/cli-runtime";
+import { formatCliCommand } from "crixly/plugin-sdk/cli-runtime";
+import { parseDurationMs } from "crixly/plugin-sdk/cli-runtime";
 import {
   definePluginEntry,
   type ProviderAuthContext,
   type ProviderResolveDynamicModelContext,
   type ProviderRuntimeModel,
-} from "openclaw/plugin-sdk/plugin-entry";
+} from "crixly/plugin-sdk/plugin-entry";
 import {
   CLAUDE_CLI_PROFILE_ID,
   applyAuthProfileConfig,
@@ -24,9 +24,9 @@ import {
   upsertAuthProfile,
   validateAnthropicSetupToken,
   validateApiKeyInput,
-} from "openclaw/plugin-sdk/provider-auth";
-import { normalizeModelCompat } from "openclaw/plugin-sdk/provider-models";
-import { fetchClaudeUsage } from "openclaw/plugin-sdk/provider-usage";
+} from "crixly/plugin-sdk/provider-auth";
+import { normalizeModelCompat } from "crixly/plugin-sdk/provider-models";
+import { fetchClaudeUsage } from "crixly/plugin-sdk/provider-usage";
 import { buildAnthropicCliBackend } from "./cli-backend.js";
 import { buildAnthropicCliMigrationResult, hasClaudeCliAuth } from "./cli-migration.js";
 import { anthropicMediaUnderstandingProvider } from "./media-understanding-provider.js";
@@ -171,7 +171,7 @@ function buildAnthropicAuthDoctorHint(params: {
     }`,
     `- auth store oauth profiles: ${storeOauthProfiles || "(none)"}`,
     `- suggested profile: ${suggested}`,
-    `Fix: run "${formatCliCommand("openclaw doctor --yes")}"`,
+    `Fix: run "${formatCliCommand("crixly doctor --yes")}"`,
   ].join("\n");
 }
 

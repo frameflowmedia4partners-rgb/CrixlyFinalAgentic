@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/memory-core-host-engine-foundation";
+import type { CrixlyConfig } from "crixly/plugin-sdk/memory-core-host-engine-foundation";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { resetEmbeddingMocks } from "./embedding.test-mocks.js";
 import type { MemoryIndexManager } from "./index.js";
@@ -10,7 +10,7 @@ import { getRequiredMemoryIndexManager } from "./test-manager-helpers.js";
 function createMemorySearchCfg(options: {
   workspaceDir: string;
   indexPath: string;
-}): OpenClawConfig {
+}): CrixlyConfig {
   return {
     agents: {
       defaults: {
@@ -26,7 +26,7 @@ function createMemorySearchCfg(options: {
       },
       list: [{ id: "main", default: true }],
     },
-  } as OpenClawConfig;
+  } as CrixlyConfig;
 }
 
 describe("MemoryIndexManager.readFile", () => {
@@ -37,7 +37,7 @@ describe("MemoryIndexManager.readFile", () => {
 
   beforeAll(async () => {
     resetEmbeddingMocks();
-    workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-mem-read-"));
+    workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-mem-read-"));
     indexPath = path.join(workspaceDir, "index.sqlite");
     memoryDir = path.join(workspaceDir, "memory");
     await fs.mkdir(memoryDir, { recursive: true });

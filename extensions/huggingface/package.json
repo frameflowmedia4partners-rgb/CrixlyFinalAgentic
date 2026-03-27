@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/huggingface-provider",
+  "name": "@crixly/huggingface-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Hugging Face provider plugin",
+  "description": "Crixly Hugging Face provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

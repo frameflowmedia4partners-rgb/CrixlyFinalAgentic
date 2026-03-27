@@ -3,7 +3,7 @@ import {
   normalizeLanguageCode,
   normalizeSeed,
   requireInRange,
-} from "openclaw/plugin-sdk/speech-core";
+} from "crixly/plugin-sdk/speech-core";
 
 const DEFAULT_ELEVENLABS_BASE_URL = "https://api.elevenlabs.io";
 

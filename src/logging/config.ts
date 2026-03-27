@@ -1,7 +1,7 @@
 import { getCommandPathWithRootOptions } from "../cli/argv.js";
-import { loadConfig, type OpenClawConfig } from "../config/config.js";
+import { loadConfig, type CrixlyConfig } from "../config/config.js";
 
-type LoggingConfig = OpenClawConfig["logging"];
+type LoggingConfig = CrixlyConfig["logging"];
 
 export function shouldSkipMutatingLoggingConfigRead(argv: string[] = process.argv): boolean {
   const [primary, secondary] = getCommandPathWithRootOptions(argv, 2);

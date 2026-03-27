@@ -1,5 +1,5 @@
-import { resolveHumanDelayConfig } from "openclaw/plugin-sdk/agent-runtime";
-import { logTypingFailure } from "openclaw/plugin-sdk/channel-feedback";
+import { resolveHumanDelayConfig } from "crixly/plugin-sdk/agent-runtime";
+import { logTypingFailure } from "crixly/plugin-sdk/channel-feedback";
 import {
   buildMentionRegexes,
   createChannelInboundDebouncer,
@@ -8,34 +8,34 @@ import {
   matchesMentionPatterns,
   resolveEnvelopeFormatOptions,
   shouldDebounceTextInbound,
-} from "openclaw/plugin-sdk/channel-inbound";
+} from "crixly/plugin-sdk/channel-inbound";
 import {
   logInboundDrop,
   resolveMentionGatingWithBypass,
-} from "openclaw/plugin-sdk/channel-inbound";
-import { createChannelReplyPipeline } from "openclaw/plugin-sdk/channel-reply-pipeline";
-import { resolveControlCommandGate } from "openclaw/plugin-sdk/command-auth";
-import { hasControlCommand } from "openclaw/plugin-sdk/command-auth";
-import { resolveChannelGroupRequireMention } from "openclaw/plugin-sdk/config-runtime";
-import { readSessionUpdatedAt, resolveStorePath } from "openclaw/plugin-sdk/config-runtime";
-import { recordInboundSession } from "openclaw/plugin-sdk/conversation-runtime";
-import { enqueueSystemEvent } from "openclaw/plugin-sdk/infra-runtime";
-import { kindFromMime } from "openclaw/plugin-sdk/media-runtime";
+} from "crixly/plugin-sdk/channel-inbound";
+import { createChannelReplyPipeline } from "crixly/plugin-sdk/channel-reply-pipeline";
+import { resolveControlCommandGate } from "crixly/plugin-sdk/command-auth";
+import { hasControlCommand } from "crixly/plugin-sdk/command-auth";
+import { resolveChannelGroupRequireMention } from "crixly/plugin-sdk/config-runtime";
+import { readSessionUpdatedAt, resolveStorePath } from "crixly/plugin-sdk/config-runtime";
+import { recordInboundSession } from "crixly/plugin-sdk/conversation-runtime";
+import { enqueueSystemEvent } from "crixly/plugin-sdk/infra-runtime";
+import { kindFromMime } from "crixly/plugin-sdk/media-runtime";
 import {
   buildPendingHistoryContextFromMap,
   clearHistoryEntriesIfEnabled,
   recordPendingHistoryEntryIfEnabled,
-} from "openclaw/plugin-sdk/reply-history";
-import { dispatchInboundMessage } from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { createReplyDispatcherWithTyping } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { danger, logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
+} from "crixly/plugin-sdk/reply-history";
+import { dispatchInboundMessage } from "crixly/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "crixly/plugin-sdk/reply-runtime";
+import { createReplyDispatcherWithTyping } from "crixly/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "crixly/plugin-sdk/routing";
+import { danger, logVerbose, shouldLogVerbose } from "crixly/plugin-sdk/runtime-env";
 import {
   DM_GROUP_ACCESS_REASON,
   resolvePinnedMainDmOwnerFromAllowlist,
-} from "openclaw/plugin-sdk/security-runtime";
-import { normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "crixly/plugin-sdk/security-runtime";
+import { normalizeE164 } from "crixly/plugin-sdk/text-runtime";
 import {
   formatSignalPairingIdLine,
   formatSignalSenderDisplay,

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/litellm-provider",
+  "name": "@crixly/litellm-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw LiteLLM provider plugin",
+  "description": "Crixly LiteLLM provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

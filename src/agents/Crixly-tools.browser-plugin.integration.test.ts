@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { clearPluginLoaderCache } from "../plugins/loader.js";
 import { clearPluginManifestRegistryCache } from "../plugins/manifest-registry.js";
 import { resetPluginRuntimeStateForTest } from "../plugins/runtime.js";
-import { createOpenClawTools } from "./openclaw-tools.js";
+import { createCrixlyTools } from "./crixly-tools.js";
 
 function resetPluginState() {
   clearPluginLoaderCache();
@@ -11,7 +11,7 @@ function resetPluginState() {
   resetPluginRuntimeStateForTest();
 }
 
-describe("createOpenClawTools browser plugin integration", () => {
+describe("createCrixlyTools browser plugin integration", () => {
   beforeEach(() => {
     resetPluginState();
   });
@@ -21,19 +21,19 @@ describe("createOpenClawTools browser plugin integration", () => {
   });
 
   it("loads the bundled browser plugin through normal plugin resolution", () => {
-    const tools = createOpenClawTools({
+    const tools = createCrixlyTools({
       config: {
         plugins: {
           allow: ["browser"],
         },
-      } as OpenClawConfig,
+      } as CrixlyConfig,
     });
 
     expect(tools.map((tool) => tool.name)).toContain("browser");
   });
 
   it("omits the browser tool when the bundled browser plugin is disabled", () => {
-    const tools = createOpenClawTools({
+    const tools = createCrixlyTools({
       config: {
         plugins: {
           allow: ["browser"],
@@ -43,7 +43,7 @@ describe("createOpenClawTools browser plugin integration", () => {
             },
           },
         },
-      } as OpenClawConfig,
+      } as CrixlyConfig,
     });
 
     expect(tools.map((tool) => tool.name)).not.toContain("browser");

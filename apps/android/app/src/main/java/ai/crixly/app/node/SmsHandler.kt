@@ -1,6 +1,6 @@
-package ai.openclaw.app.node
+package ai.crixly.app.node
 
-import ai.openclaw.app.gateway.GatewaySession
+import ai.crixly.app.gateway.GatewaySession
 
 class SmsHandler(
   private val sms: SmsManager,

@@ -2,7 +2,7 @@ import {
   firstDefined,
   isSenderIdAllowed,
   mergeDmAllowFromSources,
-} from "openclaw/plugin-sdk/allow-from";
+} from "crixly/plugin-sdk/allow-from";
 
 export type NormalizedAllowFrom = {
   entries: string[];

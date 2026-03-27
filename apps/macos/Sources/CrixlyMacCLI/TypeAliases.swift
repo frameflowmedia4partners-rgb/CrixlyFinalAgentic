@@ -1,5 +1,5 @@
-import OpenClawKit
-import OpenClawProtocol
+import CrixlyKit
+import CrixlyProtocol
 
-typealias ProtoAnyCodable = OpenClawProtocol.AnyCodable
-typealias KitAnyCodable = OpenClawKit.AnyCodable
+typealias ProtoAnyCodable = CrixlyProtocol.AnyCodable
+typealias KitAnyCodable = CrixlyKit.AnyCodable

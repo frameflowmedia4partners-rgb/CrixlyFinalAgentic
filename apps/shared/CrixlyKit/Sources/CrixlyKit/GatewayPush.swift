@@ -1,4 +1,4 @@
-import OpenClawProtocol
+import CrixlyProtocol
 
 /// Server-push messages from the gateway websocket.
 ///

@@ -26,7 +26,7 @@ function makeEntry(params: {
       baseDir: `/tmp/${params.name}`,
       sourceInfo: {
         path: `/tmp/${params.name}/SKILL.md`,
-        source: params.source ?? "openclaw-workspace",
+        source: params.source ?? "crixly-workspace",
         scope: "project",
         origin: "top-level",
         baseDir: `/tmp/${params.name}`,
@@ -99,7 +99,7 @@ describe("buildWorkspaceSkillStatus", () => {
   it("marks bundled skills blocked by allowlist", async () => {
     const entry = makeEntry({
       name: "peekaboo",
-      source: "openclaw-bundled",
+      source: "crixly-bundled",
     });
 
     const report = buildWorkspaceSkillStatus("/tmp/ws", {

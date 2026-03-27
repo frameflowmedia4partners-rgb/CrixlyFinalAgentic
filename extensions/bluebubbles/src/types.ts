@@ -1,8 +1,8 @@
-import { fetchWithSsrFGuard, type SsrFPolicy } from "openclaw/plugin-sdk/infra-runtime";
-import type { DmPolicy, GroupPolicy } from "openclaw/plugin-sdk/setup";
+import { fetchWithSsrFGuard, type SsrFPolicy } from "crixly/plugin-sdk/infra-runtime";
+import type { DmPolicy, GroupPolicy } from "crixly/plugin-sdk/setup";
 
-export type { SsrFPolicy } from "openclaw/plugin-sdk/infra-runtime";
-export type { DmPolicy, GroupPolicy } from "openclaw/plugin-sdk/setup";
+export type { SsrFPolicy } from "crixly/plugin-sdk/infra-runtime";
+export type { DmPolicy, GroupPolicy } from "crixly/plugin-sdk/setup";
 
 export type BlueBubblesGroupConfig = {
   /** If true, only respond in this group when mentioned. */

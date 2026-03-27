@@ -1,5 +1,5 @@
 import Testing
-@testable import OpenClawChatUI
+@testable import CrixlyChatUI
 
 @Suite("ToolResultTextFormatter")
 struct ToolResultTextFormatterTests {

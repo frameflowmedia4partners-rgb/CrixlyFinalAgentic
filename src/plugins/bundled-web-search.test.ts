@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { listBundledWebSearchProviderEntries } from "../bundled-web-search.entries.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { BUNDLED_WEB_SEARCH_PLUGIN_IDS } from "./bundled-web-search-ids.js";
 import { resolveBundledWebSearchPluginId } from "./bundled-web-search-provider-ids.js";
 import {
@@ -143,8 +143,8 @@ describe("bundled web search metadata", () => {
         contractProvider.getCredentialValue(contractSearchConfig),
       );
 
-      const fastConfig = {} as OpenClawConfig;
-      const contractConfig = {} as OpenClawConfig;
+      const fastConfig = {} as CrixlyConfig;
+      const contractConfig = {} as CrixlyConfig;
       fastPathProvider.setConfiguredCredentialValue?.(fastConfig, "test-key");
       contractProvider.setConfiguredCredentialValue?.(contractConfig, "test-key");
       expect(fastConfig).toEqual(contractConfig);
@@ -153,8 +153,8 @@ describe("bundled web search metadata", () => {
       );
 
       if (fastPathProvider.applySelectionConfig || contractProvider.applySelectionConfig) {
-        expect(fastPathProvider.applySelectionConfig?.({} as OpenClawConfig)).toEqual(
-          contractProvider.applySelectionConfig?.({} as OpenClawConfig),
+        expect(fastPathProvider.applySelectionConfig?.({} as CrixlyConfig)).toEqual(
+          contractProvider.applySelectionConfig?.({} as CrixlyConfig),
         );
       }
 

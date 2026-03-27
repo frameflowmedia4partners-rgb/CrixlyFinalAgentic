@@ -1,18 +1,18 @@
-import type { ImageGenerationProvider } from "openclaw/plugin-sdk/image-generation";
-import type { MediaUnderstandingProvider } from "openclaw/plugin-sdk/media-understanding";
+import type { ImageGenerationProvider } from "crixly/plugin-sdk/image-generation";
+import type { MediaUnderstandingProvider } from "crixly/plugin-sdk/media-understanding";
 import {
   definePluginEntry,
-  type OpenClawPluginApi,
+  type CrixlyPluginApi,
   type ProviderAuthContext,
   type ProviderFetchUsageSnapshotContext,
-} from "openclaw/plugin-sdk/plugin-entry";
-import { createProviderApiKeyAuthMethod } from "openclaw/plugin-sdk/provider-auth-api-key";
+} from "crixly/plugin-sdk/plugin-entry";
+import { createProviderApiKeyAuthMethod } from "crixly/plugin-sdk/provider-auth-api-key";
 import {
   GOOGLE_GEMINI_DEFAULT_MODEL,
   applyGoogleGeminiModelDefault,
   createGoogleThinkingPayloadWrapper,
-} from "openclaw/plugin-sdk/provider-google";
-import type { ProviderPlugin } from "openclaw/plugin-sdk/provider-models";
+} from "crixly/plugin-sdk/provider-google";
+import type { ProviderPlugin } from "crixly/plugin-sdk/provider-models";
 import { buildGoogleGeminiCliBackend } from "./cli-backend.js";
 import { isModernGoogleModel, resolveGoogle31ForwardCompatModel } from "./provider-models.js";
 import { createGeminiWebSearchProvider } from "./src/gemini-web-search-provider.js";
@@ -21,8 +21,8 @@ const GOOGLE_GEMINI_CLI_PROVIDER_ID = "google-gemini-cli";
 const GOOGLE_GEMINI_CLI_PROVIDER_LABEL = "Gemini CLI OAuth";
 const GOOGLE_GEMINI_CLI_DEFAULT_MODEL = "google-gemini-cli/gemini-3.1-pro-preview";
 const GOOGLE_GEMINI_CLI_ENV_VARS = [
-  "OPENCLAW_GEMINI_OAUTH_CLIENT_ID",
-  "OPENCLAW_GEMINI_OAUTH_CLIENT_SECRET",
+  "CRIXLY_GEMINI_OAUTH_CLIENT_ID",
+  "CRIXLY_GEMINI_OAUTH_CLIENT_SECRET",
   "GEMINI_CLI_OAUTH_CLIENT_ID",
   "GEMINI_CLI_OAUTH_CLIENT_SECRET",
 ] as const;
@@ -62,7 +62,7 @@ async function loadGoogleGeminiCliProvider(): Promise<ProviderPlugin> {
         registerProvider(entry) {
           provider = entry;
         },
-      } as Pick<OpenClawPluginApi, "registerProvider"> as OpenClawPluginApi);
+      } as Pick<CrixlyPluginApi, "registerProvider"> as CrixlyPluginApi);
       if (!provider) {
         throw new Error("google gemini cli provider missing provider registration");
       }

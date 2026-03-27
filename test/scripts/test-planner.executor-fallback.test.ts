@@ -33,7 +33,7 @@ describe("test planner executor", () => {
     const { executePlan, createExecutionArtifacts } = await importFreshModule<
       typeof import("../../scripts/test-planner/executor.mjs")
     >(import.meta.url, "../../scripts/test-planner/executor.mjs?scope=exit-fallback");
-    const artifacts = createExecutionArtifacts({ OPENCLAW_TEST_CLOSE_GRACE_MS: "10" });
+    const artifacts = createExecutionArtifacts({ CRIXLY_TEST_CLOSE_GRACE_MS: "10" });
     const executePromise = executePlan(
       {
         passthroughMetadataOnly: true,
@@ -41,7 +41,7 @@ describe("test planner executor", () => {
         runtimeCapabilities: { isWindowsCi: false, isCI: false, isWindows: false },
       },
       {
-        env: { OPENCLAW_TEST_CLOSE_GRACE_MS: "10" },
+        env: { CRIXLY_TEST_CLOSE_GRACE_MS: "10" },
         artifacts,
       },
     );

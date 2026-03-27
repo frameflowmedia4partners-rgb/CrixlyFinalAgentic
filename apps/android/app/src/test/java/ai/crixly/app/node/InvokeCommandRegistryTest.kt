@@ -1,17 +1,17 @@
-package ai.openclaw.app.node
+package org.crixly.app.node
 
-import ai.openclaw.app.protocol.OpenClawCalendarCommand
-import ai.openclaw.app.protocol.OpenClawCameraCommand
-import ai.openclaw.app.protocol.OpenClawCallLogCommand
-import ai.openclaw.app.protocol.OpenClawCapability
-import ai.openclaw.app.protocol.OpenClawContactsCommand
-import ai.openclaw.app.protocol.OpenClawDeviceCommand
-import ai.openclaw.app.protocol.OpenClawLocationCommand
-import ai.openclaw.app.protocol.OpenClawMotionCommand
-import ai.openclaw.app.protocol.OpenClawNotificationsCommand
-import ai.openclaw.app.protocol.OpenClawPhotosCommand
-import ai.openclaw.app.protocol.OpenClawSmsCommand
-import ai.openclaw.app.protocol.OpenClawSystemCommand
+import org.crixly.app.protocol.CrixlyCalendarCommand
+import org.crixly.app.protocol.CrixlyCameraCommand
+import org.crixly.app.protocol.CrixlyCallLogCommand
+import org.crixly.app.protocol.CrixlyCapability
+import org.crixly.app.protocol.CrixlyContactsCommand
+import org.crixly.app.protocol.CrixlyDeviceCommand
+import org.crixly.app.protocol.CrixlyLocationCommand
+import org.crixly.app.protocol.CrixlyMotionCommand
+import org.crixly.app.protocol.CrixlyNotificationsCommand
+import org.crixly.app.protocol.CrixlyPhotosCommand
+import org.crixly.app.protocol.CrixlySmsCommand
+import org.crixly.app.protocol.CrixlySystemCommand
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -19,52 +19,52 @@ import org.junit.Test
 class InvokeCommandRegistryTest {
   private val coreCapabilities =
     setOf(
-      OpenClawCapability.Canvas.rawValue,
-      OpenClawCapability.Device.rawValue,
-      OpenClawCapability.Notifications.rawValue,
-      OpenClawCapability.System.rawValue,
-      OpenClawCapability.Photos.rawValue,
-      OpenClawCapability.Contacts.rawValue,
-      OpenClawCapability.Calendar.rawValue,
+      CrixlyCapability.Canvas.rawValue,
+      CrixlyCapability.Device.rawValue,
+      CrixlyCapability.Notifications.rawValue,
+      CrixlyCapability.System.rawValue,
+      CrixlyCapability.Photos.rawValue,
+      CrixlyCapability.Contacts.rawValue,
+      CrixlyCapability.Calendar.rawValue,
     )
 
   private val optionalCapabilities =
     setOf(
-      OpenClawCapability.Camera.rawValue,
-      OpenClawCapability.Location.rawValue,
-      OpenClawCapability.Sms.rawValue,
-      OpenClawCapability.CallLog.rawValue,
-      OpenClawCapability.VoiceWake.rawValue,
-      OpenClawCapability.Motion.rawValue,
+      CrixlyCapability.Camera.rawValue,
+      CrixlyCapability.Location.rawValue,
+      CrixlyCapability.Sms.rawValue,
+      CrixlyCapability.CallLog.rawValue,
+      CrixlyCapability.VoiceWake.rawValue,
+      CrixlyCapability.Motion.rawValue,
     )
 
   private val coreCommands =
     setOf(
-      OpenClawDeviceCommand.Status.rawValue,
-      OpenClawDeviceCommand.Info.rawValue,
-      OpenClawDeviceCommand.Permissions.rawValue,
-      OpenClawDeviceCommand.Health.rawValue,
-      OpenClawNotificationsCommand.List.rawValue,
-      OpenClawNotificationsCommand.Actions.rawValue,
-      OpenClawSystemCommand.Notify.rawValue,
-      OpenClawPhotosCommand.Latest.rawValue,
-      OpenClawContactsCommand.Search.rawValue,
-      OpenClawContactsCommand.Add.rawValue,
-      OpenClawCalendarCommand.Events.rawValue,
-      OpenClawCalendarCommand.Add.rawValue,
+      CrixlyDeviceCommand.Status.rawValue,
+      CrixlyDeviceCommand.Info.rawValue,
+      CrixlyDeviceCommand.Permissions.rawValue,
+      CrixlyDeviceCommand.Health.rawValue,
+      CrixlyNotificationsCommand.List.rawValue,
+      CrixlyNotificationsCommand.Actions.rawValue,
+      CrixlySystemCommand.Notify.rawValue,
+      CrixlyPhotosCommand.Latest.rawValue,
+      CrixlyContactsCommand.Search.rawValue,
+      CrixlyContactsCommand.Add.rawValue,
+      CrixlyCalendarCommand.Events.rawValue,
+      CrixlyCalendarCommand.Add.rawValue,
     )
 
   private val optionalCommands =
     setOf(
-      OpenClawCameraCommand.Snap.rawValue,
-      OpenClawCameraCommand.Clip.rawValue,
-      OpenClawCameraCommand.List.rawValue,
-      OpenClawLocationCommand.Get.rawValue,
-      OpenClawMotionCommand.Activity.rawValue,
-      OpenClawMotionCommand.Pedometer.rawValue,
-      OpenClawSmsCommand.Send.rawValue,
-      OpenClawSmsCommand.Search.rawValue,
-      OpenClawCallLogCommand.Search.rawValue,
+      CrixlyCameraCommand.Snap.rawValue,
+      CrixlyCameraCommand.Clip.rawValue,
+      CrixlyCameraCommand.List.rawValue,
+      CrixlyLocationCommand.Get.rawValue,
+      CrixlyMotionCommand.Activity.rawValue,
+      CrixlyMotionCommand.Pedometer.rawValue,
+      CrixlySmsCommand.Send.rawValue,
+      CrixlySmsCommand.Search.rawValue,
+      CrixlyCallLogCommand.Search.rawValue,
     )
 
   private val debugCommands = setOf("debug.logs", "debug.ed25519")
@@ -140,8 +140,8 @@ class InvokeCommandRegistryTest {
         ),
       )
 
-    assertTrue(commands.contains(OpenClawMotionCommand.Activity.rawValue))
-    assertFalse(commands.contains(OpenClawMotionCommand.Pedometer.rawValue))
+    assertTrue(commands.contains(CrixlyMotionCommand.Activity.rawValue))
+    assertFalse(commands.contains(CrixlyMotionCommand.Pedometer.rawValue))
   }
 
   @Test
@@ -155,10 +155,10 @@ class InvokeCommandRegistryTest {
         defaultFlags(sendSmsAvailable = true),
       )
 
-    assertTrue(readOnlyCommands.contains(OpenClawSmsCommand.Search.rawValue))
-    assertFalse(readOnlyCommands.contains(OpenClawSmsCommand.Send.rawValue))
-    assertTrue(sendOnlyCommands.contains(OpenClawSmsCommand.Send.rawValue))
-    assertFalse(sendOnlyCommands.contains(OpenClawSmsCommand.Search.rawValue))
+    assertTrue(readOnlyCommands.contains(CrixlySmsCommand.Search.rawValue))
+    assertFalse(readOnlyCommands.contains(CrixlySmsCommand.Send.rawValue))
+    assertTrue(sendOnlyCommands.contains(CrixlySmsCommand.Send.rawValue))
+    assertFalse(sendOnlyCommands.contains(CrixlySmsCommand.Search.rawValue))
   }
 
   @Test
@@ -172,22 +172,22 @@ class InvokeCommandRegistryTest {
         defaultFlags(sendSmsAvailable = true),
       )
 
-    assertTrue(readOnlyCapabilities.contains(OpenClawCapability.Sms.rawValue))
-    assertTrue(sendOnlyCapabilities.contains(OpenClawCapability.Sms.rawValue))
+    assertTrue(readOnlyCapabilities.contains(CrixlyCapability.Sms.rawValue))
+    assertTrue(sendOnlyCapabilities.contains(CrixlyCapability.Sms.rawValue))
   }
 
   @Test
   fun advertisedCommands_excludesCallLogWhenUnavailable() {
     val commands = InvokeCommandRegistry.advertisedCommands(defaultFlags(callLogAvailable = false))
 
-    assertFalse(commands.contains(OpenClawCallLogCommand.Search.rawValue))
+    assertFalse(commands.contains(CrixlyCallLogCommand.Search.rawValue))
   }
 
   @Test
   fun advertisedCapabilities_excludesCallLogWhenUnavailable() {
     val capabilities = InvokeCommandRegistry.advertisedCapabilities(defaultFlags(callLogAvailable = false))
 
-    assertFalse(capabilities.contains(OpenClawCapability.CallLog.rawValue))
+    assertFalse(capabilities.contains(CrixlyCapability.CallLog.rawValue))
   }
 
   private fun defaultFlags(

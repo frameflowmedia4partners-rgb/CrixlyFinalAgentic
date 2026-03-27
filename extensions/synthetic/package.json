@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/synthetic-provider",
+  "name": "@crixly/synthetic-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Synthetic provider plugin",
+  "description": "Crixly Synthetic provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

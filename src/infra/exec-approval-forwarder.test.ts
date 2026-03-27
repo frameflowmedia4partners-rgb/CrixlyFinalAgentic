@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isDiscordExecApprovalClientEnabled } from "../../extensions/discord/api.js";
 import type { ChannelPlugin } from "../channels/plugins/types.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import {
   buildTelegramExecApprovalPendingPayload,
   shouldSuppressTelegramExecApprovalForwardingFallback,
@@ -78,10 +78,10 @@ const TARGETS_CFG = {
       targets: [{ channel: "slack", to: "U123" }],
     },
   },
-} as OpenClawConfig;
+} as CrixlyConfig;
 
 function createForwarder(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   deliver?: ReturnType<typeof vi.fn>;
   resolveSessionTarget?: () => { channel: string; to: string } | null;
 }) {
@@ -100,7 +100,7 @@ function createForwarder(params: {
   return { deliver, forwarder };
 }
 
-function makeSessionCfg(options: { discordExecApprovalsEnabled?: boolean } = {}): OpenClawConfig {
+function makeSessionCfg(options: { discordExecApprovalsEnabled?: boolean } = {}): CrixlyConfig {
   return {
     ...(options.discordExecApprovalsEnabled
       ? {
@@ -115,11 +115,11 @@ function makeSessionCfg(options: { discordExecApprovalsEnabled?: boolean } = {})
         }
       : {}),
     approvals: { exec: { enabled: true, mode: "session" } },
-  } as OpenClawConfig;
+  } as CrixlyConfig;
 }
 
 async function expectDiscordSessionTargetRequest(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   expectedAccepted: boolean;
   expectedDeliveryCount: number;
 }) {
@@ -151,7 +151,7 @@ async function expectSessionFilterRequestResult(params: {
         sessionFilter: params.sessionFilter,
       },
     },
-  } as OpenClawConfig;
+  } as CrixlyConfig;
 
   const { deliver, forwarder } = createForwarder({
     cfg,
@@ -183,7 +183,7 @@ describe("exec approval forwarder", () => {
     vi.useFakeTimers();
     const cfg = {
       approvals: { exec: { enabled: true, mode: "session" } },
-    } as OpenClawConfig;
+    } as CrixlyConfig;
 
     const { deliver, forwarder } = createForwarder({
       cfg,
@@ -235,7 +235,7 @@ describe("exec approval forwarder", () => {
           },
         },
       },
-    } as OpenClawConfig;
+    } as CrixlyConfig;
 
     const { deliver, forwarder } = createForwarder({
       cfg,
@@ -268,7 +268,7 @@ describe("exec approval forwarder", () => {
           targets: [{ channel: "telegram", to: "123" }],
         },
       },
-    } as OpenClawConfig;
+    } as CrixlyConfig;
 
     const { deliver, forwarder } = createForwarder({ cfg });
 
@@ -362,7 +362,7 @@ describe("exec approval forwarder", () => {
 
   it("returns false when forwarding is disabled", async () => {
     const { deliver, forwarder } = createForwarder({
-      cfg: {} as OpenClawConfig,
+      cfg: {} as CrixlyConfig,
     });
     await expect(forwarder.handleRequested(baseRequest)).resolves.toBe(false);
     expect(deliver).not.toHaveBeenCalled();
@@ -420,7 +420,7 @@ describe("exec approval forwarder", () => {
           targets: [{ channel: "telegram", to: "123" }],
         },
       },
-    } as OpenClawConfig;
+    } as CrixlyConfig;
     const { deliver, forwarder } = createForwarder({ cfg });
 
     await forwarder.handleResolved({

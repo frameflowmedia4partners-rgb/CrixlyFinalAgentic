@@ -1,7 +1,7 @@
-package ai.openclaw.app.node
+package org.crixly.app.node
 
 import android.content.Context
-import ai.openclaw.app.gateway.GatewaySession
+import org.crixly.app.gateway.GatewaySession
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject

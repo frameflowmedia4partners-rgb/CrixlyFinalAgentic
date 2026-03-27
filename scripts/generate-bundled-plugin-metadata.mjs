@@ -24,7 +24,7 @@ const DEFAULT_BUNDLED_CHANNEL_ENTRY_IDS = [
   "telegram",
   "zalo",
 ];
-const MANIFEST_KEY = "openclaw";
+const MANIFEST_KEY = "crixly";
 const FORMATTER_CWD = path.resolve(import.meta.dirname, "..");
 
 function rewriteEntryToBuiltPath(entry) {
@@ -160,17 +160,17 @@ function normalizePluginManifest(raw) {
 }
 
 function resolvePackageChannelMeta(packageJson) {
-  const openclawMeta =
+  const crixlyMeta =
     packageJson &&
     typeof packageJson === "object" &&
     !Array.isArray(packageJson) &&
-    "openclaw" in packageJson
-      ? packageJson.openclaw
+    "crixly" in packageJson
+      ? packageJson.crixly
       : undefined;
-  if (!openclawMeta || typeof openclawMeta !== "object" || Array.isArray(openclawMeta)) {
+  if (!crixlyMeta || typeof crixlyMeta !== "object" || Array.isArray(crixlyMeta)) {
     return undefined;
   }
-  const channelMeta = openclawMeta.channel;
+  const channelMeta = crixlyMeta.channel;
   if (!channelMeta || typeof channelMeta !== "object" || Array.isArray(channelMeta)) {
     return undefined;
   }

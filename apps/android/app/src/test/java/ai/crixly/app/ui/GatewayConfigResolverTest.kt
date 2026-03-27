@@ -1,4 +1,4 @@
-package ai.openclaw.app.ui
+package org.crixly.app.ui
 
 import java.util.Base64
 import org.junit.Assert.assertEquals

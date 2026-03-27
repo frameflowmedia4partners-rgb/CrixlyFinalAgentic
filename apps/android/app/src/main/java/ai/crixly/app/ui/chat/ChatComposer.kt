@@ -1,4 +1,4 @@
-package ai.openclaw.app.ui.chat
+package ai.crixly.app.ui.chat
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -45,19 +45,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ai.openclaw.app.ui.mobileAccent
-import ai.openclaw.app.ui.mobileAccentBorderStrong
-import ai.openclaw.app.ui.mobileAccentSoft
-import ai.openclaw.app.ui.mobileBorder
-import ai.openclaw.app.ui.mobileBorderStrong
-import ai.openclaw.app.ui.mobileCallout
-import ai.openclaw.app.ui.mobileCaption1
-import ai.openclaw.app.ui.mobileCardSurface
-import ai.openclaw.app.ui.mobileHeadline
-import ai.openclaw.app.ui.mobileSurface
-import ai.openclaw.app.ui.mobileText
-import ai.openclaw.app.ui.mobileTextSecondary
-import ai.openclaw.app.ui.mobileTextTertiary
+import ai.crixly.app.ui.mobileAccent
+import ai.crixly.app.ui.mobileAccentBorderStrong
+import ai.crixly.app.ui.mobileAccentSoft
+import ai.crixly.app.ui.mobileBorder
+import ai.crixly.app.ui.mobileBorderStrong
+import ai.crixly.app.ui.mobileCallout
+import ai.crixly.app.ui.mobileCaption1
+import ai.crixly.app.ui.mobileCardSurface
+import ai.crixly.app.ui.mobileHeadline
+import ai.crixly.app.ui.mobileSurface
+import ai.crixly.app.ui.mobileText
+import ai.crixly.app.ui.mobileTextSecondary
+import ai.crixly.app.ui.mobileTextTertiary
 
 @Composable
 fun ChatComposer(
@@ -99,7 +99,7 @@ fun ChatComposer(
       Text(
         text = "Gateway is offline. Connect first in the Connect tab.",
         style = mobileCallout,
-        color = ai.openclaw.app.ui.mobileWarning,
+        color = org.crixly.app.ui.mobileWarning,
       )
     }
 
@@ -342,7 +342,7 @@ private fun chatTextFieldColors() =
 @Composable
 private fun mobileBodyStyle() =
   MaterialTheme.typography.bodyMedium.copy(
-    fontFamily = ai.openclaw.app.ui.mobileFontFamily,
+    fontFamily = org.crixly.app.ui.mobileFontFamily,
     fontWeight = FontWeight.Medium,
     fontSize = 15.sp,
     lineHeight = 22.sp,

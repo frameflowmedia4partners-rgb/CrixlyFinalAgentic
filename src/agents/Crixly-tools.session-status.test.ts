@@ -6,7 +6,7 @@ const loadSessionStoreMock = vi.fn();
 const updateSessionStoreMock = vi.fn();
 const callGatewayMock = vi.fn();
 const loadCombinedSessionStoreForGatewayMock = vi.fn();
-const buildStatusMessageMock = vi.hoisted(() => vi.fn(() => "OpenClaw\n🧠 Model: GPT-5.4"));
+const buildStatusMessageMock = vi.hoisted(() => vi.fn(() => "Crixly\n🧠 Model: GPT-5.4"));
 const resolveQueueSettingsMock = vi.hoisted(() => vi.fn(() => ({ mode: "interrupt" })));
 
 const createMockConfig = () => ({
@@ -169,7 +169,7 @@ vi.mock("../infra/provider-usage.js", createProviderUsageModuleMock);
 
 let createSessionStatusTool: typeof import("./tools/session-status-tool.js").createSessionStatusTool;
 
-async function loadFreshOpenClawToolsForSessionStatusTest() {
+async function loadFreshCrixlyToolsForSessionStatusTest() {
   vi.resetModules();
   vi.doMock("../config/sessions.js", createSessionsModuleMock);
   vi.doMock("../gateway/call.js", createGatewayCallModuleMock);
@@ -293,7 +293,7 @@ function getSessionStatusTool(agentSessionKey = "main", options?: { sandboxed?: 
 describe("session_status tool", () => {
   beforeEach(async () => {
     buildStatusMessageMock.mockClear();
-    await loadFreshOpenClawToolsForSessionStatusTest();
+    await loadFreshCrixlyToolsForSessionStatusTest();
   });
 
   it("returns a status card for the current session", async () => {
@@ -309,7 +309,7 @@ describe("session_status tool", () => {
     const result = await tool.execute("call1", {});
     const details = result.details as { ok?: boolean; statusText?: string };
     expect(details.ok).toBe(true);
-    expect(details.statusText).toContain("OpenClaw");
+    expect(details.statusText).toContain("Crixly");
     expect(details.statusText).toContain("🧠 Model:");
     expect(details.statusText).not.toContain("OAuth/token status");
   });

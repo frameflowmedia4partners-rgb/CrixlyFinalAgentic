@@ -1,9 +1,9 @@
-import { createActionGate, jsonResult, readStringParam } from "openclaw/plugin-sdk/agent-runtime";
-import { resolveReactionMessageId } from "openclaw/plugin-sdk/channel-actions";
+import { createActionGate, jsonResult, readStringParam } from "crixly/plugin-sdk/agent-runtime";
+import { resolveReactionMessageId } from "crixly/plugin-sdk/channel-actions";
 import type {
   ChannelMessageActionAdapter,
   ChannelMessageActionName,
-} from "openclaw/plugin-sdk/channel-contract";
+} from "crixly/plugin-sdk/channel-contract";
 import { listEnabledSignalAccounts, resolveSignalAccount } from "./accounts.js";
 import { resolveSignalReactionLevel } from "./reaction-level.js";
 import { removeReactionSignal, sendReactionSignal } from "./send-reactions.js";

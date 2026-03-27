@@ -1,24 +1,24 @@
 {
-  "name": "@openclaw/whatsapp",
+  "name": "@crixly/whatsapp",
   "version": "2026.3.26",
-  "description": "OpenClaw WhatsApp channel plugin",
+  "description": "Crixly WhatsApp channel plugin",
   "type": "module",
   "dependencies": {
     "@whiskeysockets/baileys": "7.0.0-rc.9",
     "jimp": "^1.6.0"
   },
   "devDependencies": {
-    "openclaw": "workspace:*"
+    "crixly": "workspace:*"
   },
   "peerDependencies": {
-    "openclaw": ">=2026.3.26"
+    "crixly": ">=2026.3.26"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "crixly": {
       "optional": true
     }
   },
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],
@@ -34,7 +34,7 @@
       "systemImage": "message"
     },
     "install": {
-      "npmSpec": "@openclaw/whatsapp",
+      "npmSpec": "@crixly/whatsapp",
       "localPath": "extensions/whatsapp",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.3.26"

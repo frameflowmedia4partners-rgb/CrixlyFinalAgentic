@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/imessage",
+  "name": "@crixly/imessage",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw iMessage channel plugin",
+  "description": "Crixly iMessage channel plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],

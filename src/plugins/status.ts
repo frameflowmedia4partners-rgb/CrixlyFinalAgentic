@@ -1,14 +1,14 @@
 import { resolveAgentWorkspaceDir, resolveDefaultAgentId } from "../agents/agent-scope.js";
 import { resolveDefaultAgentWorkspaceDir } from "../agents/workspace.js";
 import { loadConfig } from "../config/config.js";
-import { normalizeOpenClawVersionBase } from "../config/version.js";
+import { normalizeCrixlyVersionBase } from "../config/version.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { resolveCompatibilityHostVersion } from "../version.js";
 import { inspectBundleLspRuntimeSupport } from "./bundle-lsp.js";
 import { inspectBundleMcpRuntimeSupport } from "./bundle-mcp.js";
 import { withBundledPluginAllowlistCompat } from "./bundled-compat.js";
 import { normalizePluginsConfig } from "./config-state.js";
-import { loadOpenClawPlugins } from "./loader.js";
+import { loadCrixlyPlugins } from "./loader.js";
 import { createPluginLoaderLogger } from "./logger.js";
 import { resolveBundledProviderCompatPluginIds } from "./providers.js";
 import type { PluginRegistry } from "./registry.js";
@@ -127,8 +127,8 @@ function resolveReportedPluginVersion(
     return plugin.version;
   }
   return (
-    normalizeOpenClawVersionBase(resolveCompatibilityHostVersion(env)) ??
-    normalizeOpenClawVersionBase(plugin.version) ??
+    normalizeCrixlyVersionBase(resolveCompatibilityHostVersion(env)) ??
+    normalizeCrixlyVersionBase(plugin.version) ??
     plugin.version
   );
 }
@@ -161,7 +161,7 @@ export function buildPluginStatusReport(params?: {
     pluginIds: bundledProviderIds,
   });
 
-  const registry = loadOpenClawPlugins({
+  const registry = loadCrixlyPlugins({
     config: effectiveConfig,
     workspaceDir,
     env: params?.env,

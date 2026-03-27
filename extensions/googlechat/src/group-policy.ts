@@ -1,8 +1,8 @@
-import { resolveChannelGroupRequireMention } from "openclaw/plugin-sdk/channel-policy";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/core";
+import { resolveChannelGroupRequireMention } from "crixly/plugin-sdk/channel-policy";
+import type { CrixlyConfig } from "crixly/plugin-sdk/core";
 
 type GoogleChatGroupContext = {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   accountId?: string | null;
   groupId?: string | null;
 };

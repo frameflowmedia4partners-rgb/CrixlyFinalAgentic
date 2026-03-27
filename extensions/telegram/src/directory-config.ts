@@ -1,5 +1,5 @@
-import { mapAllowFromEntries } from "openclaw/plugin-sdk/channel-config-helpers";
-import { createInspectedDirectoryEntriesLister } from "openclaw/plugin-sdk/directory-runtime";
+import { mapAllowFromEntries } from "crixly/plugin-sdk/channel-config-helpers";
+import { createInspectedDirectoryEntriesLister } from "crixly/plugin-sdk/directory-runtime";
 import { inspectTelegramAccount, type InspectedTelegramAccount } from "./account-inspect.js";
 
 export const listTelegramDirectoryPeersFromConfig =

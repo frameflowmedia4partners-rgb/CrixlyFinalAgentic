@@ -1,4 +1,4 @@
-package ai.openclaw.app.voice
+package org.crixly.app.voice
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

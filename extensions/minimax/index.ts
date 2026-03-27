@@ -3,19 +3,19 @@ import {
   type ProviderAuthContext,
   type ProviderAuthResult,
   type ProviderCatalogContext,
-} from "openclaw/plugin-sdk/plugin-entry";
+} from "crixly/plugin-sdk/plugin-entry";
 import {
   MINIMAX_OAUTH_MARKER,
   createProviderApiKeyAuthMethod,
   ensureAuthProfileStore,
   listProfilesForProvider,
-} from "openclaw/plugin-sdk/provider-auth";
-import { buildOauthProviderAuthResult } from "openclaw/plugin-sdk/provider-auth";
+} from "crixly/plugin-sdk/provider-auth";
+import { buildOauthProviderAuthResult } from "crixly/plugin-sdk/provider-auth";
 import {
   isMiniMaxModernModelId,
   MINIMAX_DEFAULT_MODEL_ID,
-} from "openclaw/plugin-sdk/provider-models";
-import { fetchMinimaxUsage } from "openclaw/plugin-sdk/provider-usage";
+} from "crixly/plugin-sdk/provider-models";
+import { fetchMinimaxUsage } from "crixly/plugin-sdk/provider-usage";
 import {
   buildMinimaxImageGenerationProvider,
   buildMinimaxPortalImageGenerationProvider,

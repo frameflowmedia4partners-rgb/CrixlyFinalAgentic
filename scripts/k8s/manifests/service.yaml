@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: openclaw
+  name: crixly
   labels:
-    app: openclaw
+    app: crixly
 spec:
   type: ClusterIP
   selector:
-    app: openclaw
+    app: crixly
   ports:
     - name: gateway
       port: 18789

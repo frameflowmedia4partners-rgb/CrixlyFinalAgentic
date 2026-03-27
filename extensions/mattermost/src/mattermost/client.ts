@@ -1,5 +1,5 @@
-import { fetchWithSsrFGuard } from "openclaw/plugin-sdk/infra-runtime";
-import { z } from "openclaw/plugin-sdk/zod";
+import { fetchWithSsrFGuard } from "crixly/plugin-sdk/infra-runtime";
+import { z } from "crixly/plugin-sdk/zod";
 
 export type MattermostFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 

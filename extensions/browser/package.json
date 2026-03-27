@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/browser-plugin",
+  "name": "@crixly/browser-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw browser tool plugin",
+  "description": "Crixly browser tool plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

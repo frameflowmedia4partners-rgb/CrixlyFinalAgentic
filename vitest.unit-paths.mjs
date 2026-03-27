@@ -30,7 +30,7 @@ const sharedBaseExcludePatterns = [
   "apps/macos/.build/**",
   "**/node_modules/**",
   "**/vendor/**",
-  "dist/OpenClaw.app/**",
+  "dist/Crixly.app/**",
   "**/*.live.test.ts",
   "**/*.e2e.test.ts",
 ];

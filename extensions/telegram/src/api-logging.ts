@@ -1,7 +1,7 @@
-import { formatErrorMessage } from "openclaw/plugin-sdk/infra-runtime";
-import { danger } from "openclaw/plugin-sdk/runtime-env";
-import { createSubsystemLogger } from "openclaw/plugin-sdk/runtime-env";
-import type { RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
+import { formatErrorMessage } from "crixly/plugin-sdk/infra-runtime";
+import { danger } from "crixly/plugin-sdk/runtime-env";
+import { createSubsystemLogger } from "crixly/plugin-sdk/runtime-env";
+import type { RuntimeEnv } from "crixly/plugin-sdk/runtime-env";
 
 export type TelegramApiLogger = (message: string) => void;
 

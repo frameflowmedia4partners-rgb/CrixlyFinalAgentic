@@ -1,7 +1,7 @@
 import { formatTerminalLink } from "../utils.js";
 
 export function resolveDocsRoot(): string {
-  return "https://docs.openclaw.ai";
+  return "https://docs.crixly.ai";
 }
 
 export const DOCS_ROOT = resolveDocsRoot();

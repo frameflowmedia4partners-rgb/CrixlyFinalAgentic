@@ -27,7 +27,7 @@
     },
     "dbPath": {
       "label": "Database Path",
-      "placeholder": "~/.openclaw/memory/lancedb",
+      "placeholder": "~/.crixly/memory/lancedb",
       "advanced": true
     },
     "autoCapture": {

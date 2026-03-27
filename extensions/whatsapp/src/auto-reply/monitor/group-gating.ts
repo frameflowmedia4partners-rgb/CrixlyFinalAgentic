@@ -1,9 +1,9 @@
-import { resolveMentionGating } from "openclaw/plugin-sdk/channel-inbound";
-import { hasControlCommand } from "openclaw/plugin-sdk/command-auth";
-import type { loadConfig } from "openclaw/plugin-sdk/config-runtime";
-import { recordPendingHistoryEntryIfEnabled } from "openclaw/plugin-sdk/reply-history";
-import { parseActivationCommand } from "openclaw/plugin-sdk/reply-runtime";
-import { normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+import { resolveMentionGating } from "crixly/plugin-sdk/channel-inbound";
+import { hasControlCommand } from "crixly/plugin-sdk/command-auth";
+import type { loadConfig } from "crixly/plugin-sdk/config-runtime";
+import { recordPendingHistoryEntryIfEnabled } from "crixly/plugin-sdk/reply-history";
+import { parseActivationCommand } from "crixly/plugin-sdk/reply-runtime";
+import { normalizeE164 } from "crixly/plugin-sdk/text-runtime";
 import {
   getPrimaryIdentityId,
   getReplyContext,

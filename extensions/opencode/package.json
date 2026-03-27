@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/opencode-provider",
+  "name": "@crixly/opencode-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw OpenCode Zen provider plugin",
+  "description": "Crixly OpenCode Zen provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

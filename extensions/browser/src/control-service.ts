@@ -1,4 +1,4 @@
-import { createSubsystemLogger, loadConfig } from "openclaw/plugin-sdk/browser-support";
+import { createSubsystemLogger, loadConfig } from "crixly/plugin-sdk/browser-support";
 import { resolveBrowserConfig } from "./browser/config.js";
 import { ensureBrowserControlAuth } from "./browser/control-auth.js";
 import { createBrowserRuntimeState, stopBrowserRuntime } from "./browser/runtime-lifecycle.js";

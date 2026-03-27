@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/chutes-provider",
+  "name": "@crixly/chutes-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Chutes.ai provider plugin",
+  "description": "Crixly Chutes.ai provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

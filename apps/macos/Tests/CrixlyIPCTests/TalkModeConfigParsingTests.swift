@@ -1,6 +1,6 @@
-import OpenClawProtocol
+import CrixlyProtocol
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct TalkModeConfigParsingTests {
     @Test func `rejects normalized talk provider payload without resolved`() {

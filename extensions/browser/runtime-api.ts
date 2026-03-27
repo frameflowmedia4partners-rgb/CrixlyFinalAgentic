@@ -5,7 +5,7 @@ export { handleBrowserGatewayRequest } from "./src/gateway/browser-request.js";
 export { browserHandlers } from "./src/gateway/browser-request.js";
 export {
   definePluginEntry,
-  type OpenClawPluginApi,
-  type OpenClawPluginToolContext,
-  type OpenClawPluginToolFactory,
-} from "openclaw/plugin-sdk/plugin-entry";
+  type CrixlyPluginApi,
+  type CrixlyPluginToolContext,
+  type CrixlyPluginToolFactory,
+} from "crixly/plugin-sdk/plugin-entry";

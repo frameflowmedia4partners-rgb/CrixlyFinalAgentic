@@ -1,6 +1,6 @@
-import { buildPluginConfigSchema } from "openclaw/plugin-sdk/core";
-import { z } from "openclaw/plugin-sdk/zod";
-import type { OpenClawPluginConfigSchema } from "../api.js";
+import { buildPluginConfigSchema } from "crixly/plugin-sdk/core";
+import { z } from "crixly/plugin-sdk/zod";
+import type { CrixlyPluginConfigSchema } from "../api.js";
 import {
   DIFF_IMAGE_QUALITY_PRESETS,
   DIFF_INDICATORS,
@@ -146,7 +146,7 @@ const DiffsPluginJsonSchemaSource = z.strictObject({
     .optional(),
 });
 
-export const diffsPluginConfigSchema: OpenClawPluginConfigSchema = buildPluginConfigSchema(
+export const diffsPluginConfigSchema: CrixlyPluginConfigSchema = buildPluginConfigSchema(
   DiffsPluginJsonSchemaSource,
   {
     safeParse(value: unknown) {

@@ -18,8 +18,8 @@ describe("local media roots", () => {
   });
 
   it("keeps temp, media cache, and workspace roots by default", () => {
-    const stateDir = path.join("/tmp", "openclaw-media-roots-state");
-    vi.stubEnv("OPENCLAW_STATE_DIR", stateDir);
+    const stateDir = path.join("/tmp", "crixly-media-roots-state");
+    vi.stubEnv("CRIXLY_STATE_DIR", stateDir);
 
     const roots = getDefaultMediaLocalRoots();
     const normalizedRoots = roots.map(normalizeHostPath);
@@ -32,8 +32,8 @@ describe("local media roots", () => {
   });
 
   it("adds the active agent workspace without re-opening broad agent state roots", () => {
-    const stateDir = path.join("/tmp", "openclaw-agent-media-roots-state");
-    vi.stubEnv("OPENCLAW_STATE_DIR", stateDir);
+    const stateDir = path.join("/tmp", "crixly-agent-media-roots-state");
+    vi.stubEnv("CRIXLY_STATE_DIR", stateDir);
 
     const roots = getAgentScopedMediaLocalRoots({}, "ops");
     const normalizedRoots = roots.map(normalizeHostPath);
@@ -70,8 +70,8 @@ describe("local media roots", () => {
   });
 
   it("widens agent media roots for concrete local sources only when workspaceOnly is disabled", () => {
-    const stateDir = path.join("/tmp", "openclaw-flexible-media-roots-state");
-    vi.stubEnv("OPENCLAW_STATE_DIR", stateDir);
+    const stateDir = path.join("/tmp", "crixly-flexible-media-roots-state");
+    vi.stubEnv("CRIXLY_STATE_DIR", stateDir);
 
     const flexibleRoots = getAgentScopedMediaLocalRootsForSources({
       cfg: {},

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/sglang-provider",
+  "name": "@crixly/sglang-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw SGLang provider plugin",
+  "description": "Crixly SGLang provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,5 +1,5 @@
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct CameraCaptureServiceTests {
     @Test func `normalize snap defaults`() {

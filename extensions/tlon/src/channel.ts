@@ -1,14 +1,14 @@
-import { describeAccountSnapshot } from "openclaw/plugin-sdk/account-helpers";
-import { DEFAULT_ACCOUNT_ID } from "openclaw/plugin-sdk/account-id";
-import { createHybridChannelConfigAdapter } from "openclaw/plugin-sdk/channel-config-helpers";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import { createChatChannelPlugin, type ChannelPlugin } from "openclaw/plugin-sdk/core";
-import { createLazyRuntimeModule } from "openclaw/plugin-sdk/lazy-runtime";
-import { createRuntimeOutboundDelegates } from "openclaw/plugin-sdk/outbound-runtime";
+import { describeAccountSnapshot } from "crixly/plugin-sdk/account-helpers";
+import { DEFAULT_ACCOUNT_ID } from "crixly/plugin-sdk/account-id";
+import { createHybridChannelConfigAdapter } from "crixly/plugin-sdk/channel-config-helpers";
+import type { CrixlyConfig } from "crixly/plugin-sdk/config-runtime";
+import { createChatChannelPlugin, type ChannelPlugin } from "crixly/plugin-sdk/core";
+import { createLazyRuntimeModule } from "crixly/plugin-sdk/lazy-runtime";
+import { createRuntimeOutboundDelegates } from "crixly/plugin-sdk/outbound-runtime";
 import {
   createComputedAccountStatusAdapter,
   createDefaultChannelRuntimeState,
-} from "openclaw/plugin-sdk/status-helpers";
+} from "crixly/plugin-sdk/status-helpers";
 import { tlonChannelConfigSchema } from "./config-schema.js";
 import { resolveTlonOutboundSessionRoute } from "./session-route.js";
 import {

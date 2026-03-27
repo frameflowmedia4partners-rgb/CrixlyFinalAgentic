@@ -1,4 +1,4 @@
-import OpenClawProtocol
+import CrixlyProtocol
 
-public typealias AnyCodable = OpenClawProtocol.AnyCodable
+public typealias AnyCodable = CrixlyProtocol.AnyCodable
 

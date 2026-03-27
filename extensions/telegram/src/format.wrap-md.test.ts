@@ -270,9 +270,9 @@ describe("edge cases", () => {
       },
       {
         name: ".co stays links",
-        input: "Visit t.co and openclaw.co",
-        contains: ['<a href="http://t.co">', '<a href="http://openclaw.co">'],
-        notContains: ["<code>t.co</code>", "<code>openclaw.co</code>"],
+        input: "Visit t.co and crixly.co",
+        contains: ['<a href="http://t.co">', '<a href="http://crixly.co">'],
+        notContains: ["<code>t.co</code>", "<code>crixly.co</code>"],
       },
       {
         name: "non-target extensions stay plain text",

@@ -62,7 +62,7 @@ function buildEntry(name: string): SkillEntry {
       baseDir: skillDir,
       sourceInfo: {
         path: path.join(skillDir, "SKILL.md"),
-        source: "openclaw-workspace",
+        source: "crixly-workspace",
         scope: "project",
         origin: "top-level",
         baseDir: skillDir,
@@ -152,7 +152,7 @@ let workspaceDir = "";
 let stateDir = "";
 
 beforeAll(async () => {
-  workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-skills-install-"));
+  workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "crixly-skills-install-"));
   stateDir = setTempStateDir(workspaceDir);
 });
 

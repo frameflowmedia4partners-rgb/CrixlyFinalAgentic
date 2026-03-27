@@ -3,7 +3,7 @@ import { beforeEach, vi } from "vitest";
 import { buildAnthropicCliBackend } from "../../extensions/anthropic/cli-backend.js";
 import { buildGoogleGeminiCliBackend } from "../../extensions/google/cli-backend.js";
 import { buildOpenAICodexCliBackend } from "../../extensions/openai/cli-backend.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { createEmptyPluginRegistry } from "../plugins/registry.js";
 import { setActivePluginRegistry } from "../plugins/runtime.js";
 import type { EmbeddedContextFile } from "./pi-embedded-helpers.js";
@@ -116,7 +116,7 @@ export const EXISTING_CODEX_CONFIG = {
       },
     },
   },
-} satisfies OpenClawConfig;
+} satisfies CrixlyConfig;
 
 export async function setupCliRunnerTestModule() {
   const registry = createEmptyPluginRegistry();
@@ -193,7 +193,7 @@ export async function runCliAgentWithBackendConfig(params: {
           },
         },
       },
-    } satisfies OpenClawConfig,
+    } satisfies CrixlyConfig,
     prompt: "hi",
     provider: "codex-cli",
     model: "gpt-5.2-codex",

@@ -1,92 +1,68 @@
-// swift-tools-version: 6.2
-// Package manifest for the OpenClaw macOS companion (menu bar app + IPC library).
+// Package manifest for the Crixly macOS companion (menu bar app + IPC library).
 
 import PackageDescription
 
 let package = Package(
-    name: "OpenClaw",
-    platforms: [
-        .macOS(.v15),
-    ],
+    name: "Crixly",
+    platforms: [.macOS(.v14)],
     products: [
-        .library(name: "OpenClawIPC", targets: ["OpenClawIPC"]),
-        .library(name: "OpenClawDiscovery", targets: ["OpenClawDiscovery"]),
-        .executable(name: "OpenClaw", targets: ["OpenClaw"]),
-        .executable(name: "openclaw-mac", targets: ["OpenClawMacCLI"]),
+        .library(name: "CrixlyIPC", targets: ["CrixlyIPC"]),
+        .library(name: "CrixlyDiscovery", targets: ["CrixlyDiscovery"]),
+        .executable(name: "Crixly", targets: ["Crixly"]),
+        .executable(name: "crixly-mac", targets: ["CrixlyMacCLI"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/orchetect/MenuBarExtraAccess", exact: "1.2.2"),
-        .package(url: "https://github.com/swiftlang/swift-subprocess.git", from: "0.1.0"),
-        .package(url: "https://github.com/apple/swift-log.git", from: "1.8.0"),
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.8.1"),
-        .package(url: "https://github.com/steipete/Peekaboo.git", branch: "main"),
-        .package(path: "../shared/OpenClawKit"),
-        .package(path: "../../Swabble"),
+        .package(path: "../shared/CrixlyKit"),
     ],
     targets: [
         .target(
-            name: "OpenClawIPC",
-            dependencies: [],
-            swiftSettings: [
-                .enableUpcomingFeature("StrictConcurrency"),
-            ]),
+            name: "CrixlyProtocol",
+            path: "Sources/CrixlyProtocol"
+        ),
         .target(
-            name: "OpenClawDiscovery",
+            name: "CrixlyIPC",
+            dependencies: ["CrixlyProtocol"],
+            path: "Sources/CrixlyIPC"
+        ),
+        .target(
+            name: "CrixlyDiscovery",
             dependencies: [
-                .product(name: "OpenClawKit", package: "OpenClawKit"),
+                "CrixlyProtocol",
+                .product(name: "CrixlyKit", package: "CrixlyKit"),
             ],
-            path: "Sources/OpenClawDiscovery",
-            swiftSettings: [
-                .enableUpcomingFeature("StrictConcurrency"),
-            ]),
-        .executableTarget(
-            name: "OpenClaw",
+            path: "Sources/CrixlyDiscovery"
+        ),
+        .target(
+            name: "Crixly",
             dependencies: [
-                "OpenClawIPC",
-                "OpenClawDiscovery",
-                .product(name: "OpenClawKit", package: "OpenClawKit"),
-                .product(name: "OpenClawChatUI", package: "OpenClawKit"),
-                .product(name: "OpenClawProtocol", package: "OpenClawKit"),
-                .product(name: "SwabbleKit", package: "swabble"),
-                .product(name: "MenuBarExtraAccess", package: "MenuBarExtraAccess"),
-                .product(name: "Subprocess", package: "swift-subprocess"),
-                .product(name: "Logging", package: "swift-log"),
-                .product(name: "Sparkle", package: "Sparkle"),
-                .product(name: "PeekabooBridge", package: "Peekaboo"),
-                .product(name: "PeekabooAutomationKit", package: "Peekaboo"),
+                "CrixlyIPC",
+                "CrixlyDiscovery",
+                .product(name: "CrixlyKit", package: "CrixlyKit"),
+                .product(name: "CrixlyChatUI", package: "CrixlyKit"),
+                .product(name: "CrixlyProtocol", package: "CrixlyKit"),
             ],
-            exclude: [
-                "Resources/Info.plist",
-            ],
-            resources: [
-                .copy("Resources/OpenClaw.icns"),
-                .copy("Resources/DeviceModels"),
-            ],
-            swiftSettings: [
-                .enableUpcomingFeature("StrictConcurrency"),
-            ]),
-        .executableTarget(
-            name: "OpenClawMacCLI",
+            path: "Sources/Crixly",
+            resources: [.copy("Resources/Crixly.icns")]
+        ),
+        .target(
+            name: "CrixlyMacCLI",
             dependencies: [
-                "OpenClawDiscovery",
-                .product(name: "OpenClawKit", package: "OpenClawKit"),
-                .product(name: "OpenClawProtocol", package: "OpenClawKit"),
+                "CrixlyDiscovery",
+                "CrixlyProtocol",
+                .product(name: "CrixlyKit", package: "CrixlyKit"),
+                .product(name: "CrixlyProtocol", package: "CrixlyKit"),
             ],
-            path: "Sources/OpenClawMacCLI",
-            swiftSettings: [
-                .enableUpcomingFeature("StrictConcurrency"),
-            ]),
+            path: "Sources/CrixlyMacCLI"
+        ),
         .testTarget(
-            name: "OpenClawIPCTests",
+            name: "CrixlyIPCTests",
             dependencies: [
-                "OpenClawIPC",
-                "OpenClaw",
-                "OpenClawDiscovery",
-                .product(name: "OpenClawProtocol", package: "OpenClawKit"),
-                .product(name: "SwabbleKit", package: "swabble"),
+                "CrixlyIPC",
+                "Crixly",
+                "CrixlyDiscovery",
+                "CrixlyProtocol",
             ],
-            swiftSettings: [
-                .enableUpcomingFeature("StrictConcurrency"),
-                .enableExperimentalFeature("SwiftTesting"),
-            ]),
-    ])
+            path: "Tests/CrixlyIPCTests"
+        ),
+    ]
+)

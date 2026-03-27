@@ -1,1 +1,1 @@
-First App Store release of OpenClaw for iPhone. Pair with your OpenClaw Gateway to use chat, voice, sharing, and device actions from iOS.
+First App Store release of Crixly for iPhone. Pair with your Crixly Gateway to use chat, voice, sharing, and device actions from iOS.

@@ -5,7 +5,7 @@ describe("entry root help fast path", () => {
   it("renders root help without importing the full program", () => {
     const outputRootHelpMock = vi.fn();
 
-    const handled = tryHandleRootHelpFastPath(["node", "openclaw", "--help"], {
+    const handled = tryHandleRootHelpFastPath(["node", "crixly", "--help"], {
       outputRootHelp: outputRootHelpMock,
       env: {},
     });
@@ -17,7 +17,7 @@ describe("entry root help fast path", () => {
   it("ignores non-root help invocations", () => {
     const outputRootHelpMock = vi.fn();
 
-    const handled = tryHandleRootHelpFastPath(["node", "openclaw", "status", "--help"], {
+    const handled = tryHandleRootHelpFastPath(["node", "crixly", "status", "--help"], {
       outputRootHelp: outputRootHelpMock,
       env: {},
     });
@@ -30,7 +30,7 @@ describe("entry root help fast path", () => {
     const outputRootHelpMock = vi.fn();
 
     const handled = tryHandleRootHelpFastPath(
-      ["node", "openclaw", "--container", "demo", "--help"],
+      ["node", "crixly", "--container", "demo", "--help"],
       {
         outputRootHelp: outputRootHelpMock,
         env: {},

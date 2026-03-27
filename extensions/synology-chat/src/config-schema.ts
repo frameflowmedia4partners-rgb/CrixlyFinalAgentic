@@ -1,5 +1,5 @@
-import { buildChannelConfigSchema } from "openclaw/plugin-sdk/channel-config-schema";
-import { z } from "openclaw/plugin-sdk/zod";
+import { buildChannelConfigSchema } from "crixly/plugin-sdk/channel-config-schema";
+import { z } from "crixly/plugin-sdk/zod";
 
 export const SynologyChatChannelConfigSchema = buildChannelConfigSchema(
   z

@@ -1,6 +1,6 @@
 import type { Server } from "node:http";
 import express from "express";
-import { createSubsystemLogger, loadConfig } from "openclaw/plugin-sdk/browser-support";
+import { createSubsystemLogger, loadConfig } from "crixly/plugin-sdk/browser-support";
 import { resolveBrowserConfig } from "./browser/config.js";
 import { ensureBrowserControlAuth, resolveBrowserControlAuth } from "./browser/control-auth.js";
 import { registerBrowserRoutes } from "./browser/routes/index.js";
@@ -68,7 +68,7 @@ export async function startBrowserControlServerFromConfig(): Promise<BrowserServ
     const s = app.listen(port, "127.0.0.1", () => resolve(s));
     s.once("error", reject);
   }).catch((err) => {
-    logServer.error(`openclaw browser server failed to bind 127.0.0.1:${port}: ${String(err)}`);
+    logServer.error(`crixly browser server failed to bind 127.0.0.1:${port}: ${String(err)}`);
     return null;
   });
 

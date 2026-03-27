@@ -6,7 +6,7 @@ import CryptoKit
 import EventKit
 import Foundation
 import Darwin
-import OpenClawKit
+import CrixlyKit
 import Network
 import Observation
 import os
@@ -772,7 +772,7 @@ final class GatewayConnectionController {
         if manualClientId?.isEmpty == false {
             return manualClientId!
         }
-        return "openclaw-ios"
+        return "Crixly-ios"
     }
 
     private func resolveManualPort(host: String, port: Int, useTLS: Bool) -> Int? {
@@ -802,32 +802,32 @@ final class GatewayConnectionController {
     }
 
     private func currentCaps() -> [String] {
-        var caps = [OpenClawCapability.canvas.rawValue, OpenClawCapability.screen.rawValue]
+        var caps = [CrixlyCapability.canvas.rawValue, CrixlyCapability.screen.rawValue]
 
         // Default-on: if the key doesn't exist yet, treat it as enabled.
         let cameraEnabled =
             UserDefaults.standard.object(forKey: "camera.enabled") == nil
                 ? true
                 : UserDefaults.standard.bool(forKey: "camera.enabled")
-        if cameraEnabled { caps.append(OpenClawCapability.camera.rawValue) }
+        if cameraEnabled { caps.append(CrixlyCapability.camera.rawValue) }
 
         let voiceWakeEnabled = UserDefaults.standard.bool(forKey: VoiceWakePreferences.enabledKey)
-        if voiceWakeEnabled { caps.append(OpenClawCapability.voiceWake.rawValue) }
+        if voiceWakeEnabled { caps.append(CrixlyCapability.voiceWake.rawValue) }
 
         let locationModeRaw = UserDefaults.standard.string(forKey: "location.enabledMode") ?? "off"
-        let locationMode = OpenClawLocationMode(rawValue: locationModeRaw) ?? .off
-        if locationMode != .off { caps.append(OpenClawCapability.location.rawValue) }
+        let locationMode = CrixlyLocationMode(rawValue: locationModeRaw) ?? .off
+        if locationMode != .off { caps.append(CrixlyCapability.location.rawValue) }
 
-        caps.append(OpenClawCapability.device.rawValue)
+        caps.append(CrixlyCapability.device.rawValue)
         if WatchMessagingService.isSupportedOnDevice() {
-            caps.append(OpenClawCapability.watch.rawValue)
+            caps.append(CrixlyCapability.watch.rawValue)
         }
-        caps.append(OpenClawCapability.photos.rawValue)
-        caps.append(OpenClawCapability.contacts.rawValue)
-        caps.append(OpenClawCapability.calendar.rawValue)
-        caps.append(OpenClawCapability.reminders.rawValue)
+        caps.append(CrixlyCapability.photos.rawValue)
+        caps.append(CrixlyCapability.contacts.rawValue)
+        caps.append(CrixlyCapability.calendar.rawValue)
+        caps.append(CrixlyCapability.reminders.rawValue)
         if Self.motionAvailable() {
-            caps.append(OpenClawCapability.motion.rawValue)
+            caps.append(CrixlyCapability.motion.rawValue)
         }
 
         return caps
@@ -835,58 +835,58 @@ final class GatewayConnectionController {
 
     private func currentCommands() -> [String] {
         var commands: [String] = [
-            OpenClawCanvasCommand.present.rawValue,
-            OpenClawCanvasCommand.hide.rawValue,
-            OpenClawCanvasCommand.navigate.rawValue,
-            OpenClawCanvasCommand.evalJS.rawValue,
-            OpenClawCanvasCommand.snapshot.rawValue,
-            OpenClawCanvasA2UICommand.push.rawValue,
-            OpenClawCanvasA2UICommand.pushJSONL.rawValue,
-            OpenClawCanvasA2UICommand.reset.rawValue,
-            OpenClawScreenCommand.record.rawValue,
-            OpenClawSystemCommand.notify.rawValue,
-            OpenClawChatCommand.push.rawValue,
-            OpenClawTalkCommand.pttStart.rawValue,
-            OpenClawTalkCommand.pttStop.rawValue,
-            OpenClawTalkCommand.pttCancel.rawValue,
-            OpenClawTalkCommand.pttOnce.rawValue,
+            CrixlyCanvasCommand.present.rawValue,
+            CrixlyCanvasCommand.hide.rawValue,
+            CrixlyCanvasCommand.navigate.rawValue,
+            CrixlyCanvasCommand.evalJS.rawValue,
+            CrixlyCanvasCommand.snapshot.rawValue,
+            CrixlyCanvasA2UICommand.push.rawValue,
+            CrixlyCanvasA2UICommand.pushJSONL.rawValue,
+            CrixlyCanvasA2UICommand.reset.rawValue,
+            CrixlyScreenCommand.record.rawValue,
+            CrixlySystemCommand.notify.rawValue,
+            CrixlyChatCommand.push.rawValue,
+            CrixlyTalkCommand.pttStart.rawValue,
+            CrixlyTalkCommand.pttStop.rawValue,
+            CrixlyTalkCommand.pttCancel.rawValue,
+            CrixlyTalkCommand.pttOnce.rawValue,
         ]
 
         let caps = Set(self.currentCaps())
-        if caps.contains(OpenClawCapability.camera.rawValue) {
-            commands.append(OpenClawCameraCommand.list.rawValue)
-            commands.append(OpenClawCameraCommand.snap.rawValue)
-            commands.append(OpenClawCameraCommand.clip.rawValue)
+        if caps.contains(CrixlyCapability.camera.rawValue) {
+            commands.append(CrixlyCameraCommand.list.rawValue)
+            commands.append(CrixlyCameraCommand.snap.rawValue)
+            commands.append(CrixlyCameraCommand.clip.rawValue)
         }
-        if caps.contains(OpenClawCapability.location.rawValue) {
-            commands.append(OpenClawLocationCommand.get.rawValue)
+        if caps.contains(CrixlyCapability.location.rawValue) {
+            commands.append(CrixlyLocationCommand.get.rawValue)
         }
-        if caps.contains(OpenClawCapability.device.rawValue) {
-            commands.append(OpenClawDeviceCommand.status.rawValue)
-            commands.append(OpenClawDeviceCommand.info.rawValue)
+        if caps.contains(CrixlyCapability.device.rawValue) {
+            commands.append(CrixlyDeviceCommand.status.rawValue)
+            commands.append(CrixlyDeviceCommand.info.rawValue)
         }
-        if caps.contains(OpenClawCapability.watch.rawValue) {
-            commands.append(OpenClawWatchCommand.status.rawValue)
-            commands.append(OpenClawWatchCommand.notify.rawValue)
+        if caps.contains(CrixlyCapability.watch.rawValue) {
+            commands.append(CrixlyWatchCommand.status.rawValue)
+            commands.append(CrixlyWatchCommand.notify.rawValue)
         }
-        if caps.contains(OpenClawCapability.photos.rawValue) {
-            commands.append(OpenClawPhotosCommand.latest.rawValue)
+        if caps.contains(CrixlyCapability.photos.rawValue) {
+            commands.append(CrixlyPhotosCommand.latest.rawValue)
         }
-        if caps.contains(OpenClawCapability.contacts.rawValue) {
-            commands.append(OpenClawContactsCommand.search.rawValue)
-            commands.append(OpenClawContactsCommand.add.rawValue)
+        if caps.contains(CrixlyCapability.contacts.rawValue) {
+            commands.append(CrixlyContactsCommand.search.rawValue)
+            commands.append(CrixlyContactsCommand.add.rawValue)
         }
-        if caps.contains(OpenClawCapability.calendar.rawValue) {
-            commands.append(OpenClawCalendarCommand.events.rawValue)
-            commands.append(OpenClawCalendarCommand.add.rawValue)
+        if caps.contains(CrixlyCapability.calendar.rawValue) {
+            commands.append(CrixlyCalendarCommand.events.rawValue)
+            commands.append(CrixlyCalendarCommand.add.rawValue)
         }
-        if caps.contains(OpenClawCapability.reminders.rawValue) {
-            commands.append(OpenClawRemindersCommand.list.rawValue)
-            commands.append(OpenClawRemindersCommand.add.rawValue)
+        if caps.contains(CrixlyCapability.reminders.rawValue) {
+            commands.append(CrixlyRemindersCommand.list.rawValue)
+            commands.append(CrixlyRemindersCommand.add.rawValue)
         }
-        if caps.contains(OpenClawCapability.motion.rawValue) {
-            commands.append(OpenClawMotionCommand.activity.rawValue)
-            commands.append(OpenClawMotionCommand.pedometer.rawValue)
+        if caps.contains(CrixlyCapability.motion.rawValue) {
+            commands.append(CrixlyMotionCommand.activity.rawValue)
+            commands.append(CrixlyMotionCommand.pedometer.rawValue)
         }
 
         return commands

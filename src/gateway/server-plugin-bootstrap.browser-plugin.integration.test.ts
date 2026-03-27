@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { clearPluginLoaderCache } from "../plugins/loader.js";
 import { clearPluginManifestRegistryCache } from "../plugins/manifest-registry.js";
 import { resetPluginRuntimeStateForTest } from "../plugins/runtime.js";
@@ -37,7 +37,7 @@ describe("loadGatewayStartupPlugins browser plugin integration", () => {
         plugins: {
           allow: ["browser"],
         },
-      } as OpenClawConfig,
+      } as CrixlyConfig,
       workspaceDir: process.cwd(),
       log: createTestLog(),
       coreGatewayHandlers,
@@ -64,7 +64,7 @@ describe("loadGatewayStartupPlugins browser plugin integration", () => {
             },
           },
         },
-      } as OpenClawConfig,
+      } as CrixlyConfig,
       workspaceDir: process.cwd(),
       log: createTestLog(),
       coreGatewayHandlers,

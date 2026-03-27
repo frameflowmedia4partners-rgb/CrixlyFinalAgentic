@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { ChannelThreadingToolContext } from "../../channels/plugins/types.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { CrixlyConfig } from "../../config/config.js";
 import { resolveSlackAutoThreadId } from "../../plugin-sdk/slack.js";
 import { resolveTelegramAutoThreadId } from "../../plugin-sdk/telegram.js";
 import {
@@ -13,7 +13,7 @@ import {
   resolveAttachmentMediaPolicy,
 } from "./message-action-params.js";
 
-const cfg = {} as OpenClawConfig;
+const cfg = {} as CrixlyConfig;
 const maybeIt = process.platform === "win32" ? it.skip : it;
 
 function createToolContext(

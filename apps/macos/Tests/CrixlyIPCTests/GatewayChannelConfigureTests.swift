@@ -1,8 +1,8 @@
 import Foundation
-import OpenClawKit
+import CrixlyKit
 import os
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct GatewayConnectionTests {
     private func makeConnection(

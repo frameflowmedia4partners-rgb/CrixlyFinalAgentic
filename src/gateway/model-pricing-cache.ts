@@ -8,7 +8,7 @@ import {
   type ModelRef,
 } from "../agents/model-selection.js";
 import { normalizeGoogleModelId, normalizeXaiModelId } from "../agents/models-config.providers.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 
 export type CachedModelPricing = {
@@ -249,7 +249,7 @@ function addProviderModelPair(params: {
   params.refs.set(modelKey(normalized.provider, normalized.model), normalized);
 }
 
-export function collectConfiguredModelPricingRefs(config: OpenClawConfig): ModelRef[] {
+export function collectConfiguredModelPricingRefs(config: CrixlyConfig): ModelRef[] {
   const refs = new Map<string, ModelRef>();
   const aliasIndex = buildModelAliasIndex({
     cfg: config,
@@ -358,7 +358,7 @@ function resolveCatalogPricingForRef(params: {
   return undefined;
 }
 
-function scheduleRefresh(params: { config: OpenClawConfig; fetchImpl: typeof fetch }): void {
+function scheduleRefresh(params: { config: CrixlyConfig; fetchImpl: typeof fetch }): void {
   clearRefreshTimer();
   refreshTimer = setTimeout(() => {
     refreshTimer = null;
@@ -369,7 +369,7 @@ function scheduleRefresh(params: { config: OpenClawConfig; fetchImpl: typeof fet
 }
 
 export async function refreshGatewayModelPricingCache(params: {
-  config: OpenClawConfig;
+  config: CrixlyConfig;
   fetchImpl?: typeof fetch;
 }): Promise<void> {
   if (inFlightRefresh) {
@@ -421,7 +421,7 @@ export async function refreshGatewayModelPricingCache(params: {
 }
 
 export function startGatewayModelPricingRefresh(params: {
-  config: OpenClawConfig;
+  config: CrixlyConfig;
   fetchImpl?: typeof fetch;
 }): () => void {
   void refreshGatewayModelPricingCache(params).catch((error: unknown) => {

@@ -1,4 +1,4 @@
-package ai.openclaw.app.node
+package ai.crixly.app.node
 
 import android.Manifest
 import android.content.Context

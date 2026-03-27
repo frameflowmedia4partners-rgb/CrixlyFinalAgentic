@@ -1,11 +1,11 @@
-import OpenClawKit
+import CrixlyKit
 import Foundation
 import Testing
 
 @Suite struct CanvasSnapshotFormatTests {
     @Test func acceptsJpgAlias() throws {
         struct Wrapper: Codable {
-            var format: OpenClawCanvasSnapshotFormat
+            var format: CrixlyCanvasSnapshotFormat
         }
 
         let data = try #require("{\"format\":\"jpg\"}".data(using: .utf8))

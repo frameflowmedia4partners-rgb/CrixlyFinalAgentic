@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 
 const listPotentialConfiguredChannelIds = vi.hoisted(() => vi.fn());
 const loadPluginManifestRegistry = vi.hoisted(() => vi.fn());
@@ -79,7 +79,7 @@ describe("resolveGatewayStartupPluginIds", () => {
           },
         },
       },
-    } as OpenClawConfig;
+    } as CrixlyConfig;
 
     expect(
       resolveGatewayStartupPluginIds({
@@ -91,7 +91,7 @@ describe("resolveGatewayStartupPluginIds", () => {
   });
 
   it("does not pull default-on bundled non-channel plugins into startup", () => {
-    const config = {} as OpenClawConfig;
+    const config = {} as CrixlyConfig;
 
     expect(
       resolveGatewayStartupPluginIds({
@@ -112,7 +112,7 @@ describe("resolveGatewayStartupPluginIds", () => {
           },
         },
       },
-    } as OpenClawConfig;
+    } as CrixlyConfig;
 
     expect(
       resolveGatewayStartupPluginIds({

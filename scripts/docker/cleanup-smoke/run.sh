@@ -3,33 +3,33 @@ set -euo pipefail
 
 cd /repo
 
-export OPENCLAW_STATE_DIR="/tmp/openclaw-test"
-export OPENCLAW_CONFIG_PATH="${OPENCLAW_STATE_DIR}/openclaw.json"
+export CRIXLY_STATE_DIR="/tmp/crixly-test"
+export CRIXLY_CONFIG_PATH="${CRIXLY_STATE_DIR}/crixly.json"
 
 echo "==> Build"
 pnpm build
 
 echo "==> Seed state"
-mkdir -p "${OPENCLAW_STATE_DIR}/credentials"
-mkdir -p "${OPENCLAW_STATE_DIR}/agents/main/sessions"
-echo '{}' >"${OPENCLAW_CONFIG_PATH}"
-echo 'creds' >"${OPENCLAW_STATE_DIR}/credentials/marker.txt"
-echo 'session' >"${OPENCLAW_STATE_DIR}/agents/main/sessions/sessions.json"
+mkdir -p "${CRIXLY_STATE_DIR}/credentials"
+mkdir -p "${CRIXLY_STATE_DIR}/agents/main/sessions"
+echo '{}' >"${CRIXLY_CONFIG_PATH}"
+echo 'creds' >"${CRIXLY_STATE_DIR}/credentials/marker.txt"
+echo 'session' >"${CRIXLY_STATE_DIR}/agents/main/sessions/sessions.json"
 
 echo "==> Reset (config+creds+sessions)"
-pnpm openclaw reset --scope config+creds+sessions --yes --non-interactive
+pnpm crixly reset --scope config+creds+sessions --yes --non-interactive
 
-test ! -f "${OPENCLAW_CONFIG_PATH}"
-test ! -d "${OPENCLAW_STATE_DIR}/credentials"
-test ! -d "${OPENCLAW_STATE_DIR}/agents/main/sessions"
+test ! -f "${CRIXLY_CONFIG_PATH}"
+test ! -d "${CRIXLY_STATE_DIR}/credentials"
+test ! -d "${CRIXLY_STATE_DIR}/agents/main/sessions"
 
 echo "==> Recreate minimal config"
-mkdir -p "${OPENCLAW_STATE_DIR}/credentials"
-echo '{}' >"${OPENCLAW_CONFIG_PATH}"
+mkdir -p "${CRIXLY_STATE_DIR}/credentials"
+echo '{}' >"${CRIXLY_CONFIG_PATH}"
 
 echo "==> Uninstall (state only)"
-pnpm openclaw uninstall --state --yes --non-interactive
+pnpm crixly uninstall --state --yes --non-interactive
 
-test ! -d "${OPENCLAW_STATE_DIR}"
+test ! -d "${CRIXLY_STATE_DIR}"
 
 echo "OK"

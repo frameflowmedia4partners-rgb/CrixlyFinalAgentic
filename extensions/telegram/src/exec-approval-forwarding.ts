@@ -1,15 +1,15 @@
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import type { ExecApprovalRequest } from "openclaw/plugin-sdk/infra-runtime";
+import type { CrixlyConfig } from "crixly/plugin-sdk/config-runtime";
+import type { ExecApprovalRequest } from "crixly/plugin-sdk/infra-runtime";
 import {
   buildExecApprovalPendingReplyPayload,
   resolveExecApprovalCommandDisplay,
-} from "openclaw/plugin-sdk/infra-runtime";
-import { normalizeMessageChannel } from "openclaw/plugin-sdk/routing";
+} from "crixly/plugin-sdk/infra-runtime";
+import { normalizeMessageChannel } from "crixly/plugin-sdk/routing";
 import { buildTelegramExecApprovalButtons } from "./approval-buttons.js";
 import { isTelegramExecApprovalClientEnabled } from "./exec-approvals.js";
 
 export function shouldSuppressTelegramExecApprovalForwardingFallback(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   target: { channel: string; accountId?: string | null };
   request: ExecApprovalRequest;
 }): boolean {

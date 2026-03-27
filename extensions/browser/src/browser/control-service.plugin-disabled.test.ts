@@ -17,8 +17,8 @@ const mocks = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("openclaw/plugin-sdk/browser-support", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/browser-support")>();
+vi.mock("crixly/plugin-sdk/browser-support", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("crixly/plugin-sdk/browser-support")>();
   return {
     ...actual,
     loadConfig: mocks.loadConfig,
@@ -29,7 +29,7 @@ vi.mock("./config.js", () => ({
   resolveBrowserConfig: vi.fn(() => ({
     enabled: true,
     controlPort: 18791,
-    profiles: { openclaw: { cdpPort: 18800 } },
+    profiles: { crixly: { cdpPort: 18800 } },
   })),
 }));
 

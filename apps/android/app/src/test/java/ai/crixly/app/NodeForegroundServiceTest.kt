@@ -1,4 +1,4 @@
-package ai.openclaw.app
+package org.crixly.app
 
 import android.app.Notification
 import android.content.Intent

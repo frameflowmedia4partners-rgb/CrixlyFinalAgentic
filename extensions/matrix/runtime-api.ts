@@ -15,20 +15,20 @@ export {
   ssrfPolicyFromAllowPrivateNetwork,
   type LookupFn,
   type SsrFPolicy,
-} from "openclaw/plugin-sdk/ssrf-runtime";
+} from "crixly/plugin-sdk/ssrf-runtime";
 export {
   setMatrixThreadBindingIdleTimeoutBySessionKey,
   setMatrixThreadBindingMaxAgeBySessionKey,
 } from "./thread-bindings-runtime.js";
 export { setMatrixRuntime } from "./src/runtime.js";
-export { writeJsonFileAtomically } from "openclaw/plugin-sdk/json-store";
+export { writeJsonFileAtomically } from "crixly/plugin-sdk/json-store";
 export type {
   ChannelDirectoryEntry,
   ChannelMessageActionContext,
-  OpenClawConfig,
+  CrixlyConfig,
   PluginRuntime,
   RuntimeLogger,
   RuntimeEnv,
   WizardPrompter,
-} from "openclaw/plugin-sdk/matrix";
-export { formatZonedTimestamp } from "openclaw/plugin-sdk/matrix";
+} from "crixly/plugin-sdk/matrix";
+export { formatZonedTimestamp } from "crixly/plugin-sdk/matrix";

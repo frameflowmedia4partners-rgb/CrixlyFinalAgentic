@@ -1,7 +1,7 @@
 import Foundation
-import OpenClawDiscovery
+import CrixlyDiscovery
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct GatewayDiscoveryHelpersTests {
     private func makeGateway(
@@ -20,7 +20,7 @@ struct GatewayDiscoveryHelpersTests {
             tailnetDns: tailnetDns,
             sshPort: sshPort,
             gatewayPort: gatewayPort,
-            cliPath: "/tmp/openclaw",
+            cliPath: "/tmp/Crixly",
             stableID: UUID().uuidString,
             debugID: UUID().uuidString,
             isLocal: false)

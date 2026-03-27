@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/anthropic-provider",
+  "name": "@crixly/anthropic-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Anthropic provider plugin",
+  "description": "Crixly Anthropic provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

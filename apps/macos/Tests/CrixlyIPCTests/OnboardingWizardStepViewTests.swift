@@ -1,9 +1,9 @@
-import OpenClawProtocol
+import CrixlyProtocol
 import SwiftUI
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
-private typealias ProtoAnyCodable = OpenClawProtocol.AnyCodable
+private typealias ProtoAnyCodable = CrixlyProtocol.AnyCodable
 
 @Suite(.serialized)
 @MainActor

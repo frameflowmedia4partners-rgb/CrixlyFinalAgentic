@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { CrixlyConfig } from "../../config/config.js";
 import { createPluginRegistry, type PluginRecord } from "../registry.js";
 import type { PluginRuntime } from "../runtime/types.js";
 import { buildAllPluginInspectReports } from "../status.js";
 import { createPluginRecord } from "../status.test-helpers.js";
-import type { OpenClawPluginApi } from "../types.js";
+import type { CrixlyPluginApi } from "../types.js";
 
 function registerTestPlugin(params: {
   registry: ReturnType<typeof createPluginRegistry>;
-  config: OpenClawConfig;
+  config: CrixlyConfig;
   record: PluginRecord;
-  register(api: OpenClawPluginApi): void;
+  register(api: CrixlyPluginApi): void;
 }) {
   params.registry.registry.plugins.push(params.record);
   params.register(
@@ -22,7 +22,7 @@ function registerTestPlugin(params: {
 
 describe("plugin shape compatibility matrix", () => {
   it("keeps legacy hook-only, plain capability, and hybrid capability shapes explicit", () => {
-    const config = {} as OpenClawConfig;
+    const config = {} as CrixlyConfig;
     const registry = createPluginRegistry({
       logger: {
         info() {},

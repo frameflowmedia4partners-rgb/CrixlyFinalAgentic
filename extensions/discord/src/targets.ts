@@ -5,8 +5,8 @@ import {
   type MessagingTarget,
   type MessagingTargetKind,
   type MessagingTargetParseOptions,
-} from "openclaw/plugin-sdk/channel-targets";
-import type { DirectoryConfigParams } from "openclaw/plugin-sdk/directory-runtime";
+} from "crixly/plugin-sdk/channel-targets";
+import type { DirectoryConfigParams } from "crixly/plugin-sdk/directory-runtime";
 import { rememberDiscordDirectoryUser } from "./directory-cache.js";
 import { listDiscordDirectoryPeersLive } from "./directory-live.js";
 

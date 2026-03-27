@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
-import { resolvePreferredOpenClawTmpDir } from "../infra/tmp-openclaw-dir.js";
+import type { CrixlyConfig } from "../config/config.js";
+import { resolvePreferredCrixlyTmpDir } from "../infra/tmp-crixly-dir.js";
 import {
   createManagedRun,
   mockSuccessfulCliRun,
@@ -81,7 +81,7 @@ describe("runCliAgent spawn path", () => {
             },
           },
         },
-      } satisfies OpenClawConfig,
+      } satisfies CrixlyConfig,
       prompt: "hi",
       provider: "claude-cli",
       model: "claude-sonnet-4-6",
@@ -230,7 +230,7 @@ describe("runCliAgent spawn path", () => {
             bootstrapTotalMaxChars: 50,
           },
         },
-      } satisfies OpenClawConfig,
+      } satisfies CrixlyConfig,
       prompt: "hi",
       provider: "codex-cli",
       model: "gpt-5.2-codex",
@@ -266,7 +266,7 @@ describe("runCliAgent spawn path", () => {
     );
 
     const tempDir = await fs.mkdtemp(
-      path.join(resolvePreferredOpenClawTmpDir(), "openclaw-cli-prompt-image-"),
+      path.join(resolvePreferredCrixlyTmpDir(), "crixly-cli-prompt-image-"),
     );
     const sourceImage = path.join(tempDir, "bb-image.png");
     await fs.writeFile(sourceImage, Buffer.from(SMALL_PNG_BASE64, "base64"));
@@ -290,7 +290,7 @@ describe("runCliAgent spawn path", () => {
     const argv = input.argv ?? [];
     const imageArgIndex = argv.indexOf("--image");
     expect(imageArgIndex).toBeGreaterThanOrEqual(0);
-    expect(argv[imageArgIndex + 1]).toContain("openclaw-cli-images-");
+    expect(argv[imageArgIndex + 1]).toContain("crixly-cli-images-");
     expect(argv[imageArgIndex + 1]).not.toBe(sourceImage);
   });
 
@@ -310,7 +310,7 @@ describe("runCliAgent spawn path", () => {
     );
 
     const tempDir = await fs.mkdtemp(
-      path.join(resolvePreferredOpenClawTmpDir(), "openclaw-cli-prompt-image-generic-"),
+      path.join(resolvePreferredCrixlyTmpDir(), "crixly-cli-prompt-image-generic-"),
     );
     const sourceImage = path.join(tempDir, "claude-image.png");
     await fs.writeFile(sourceImage, Buffer.from(SMALL_PNG_BASE64, "base64"));
@@ -334,7 +334,7 @@ describe("runCliAgent spawn path", () => {
     const argv = input.argv ?? [];
     expect(argv).not.toContain("--image");
     const promptCarrier = [input.input ?? "", ...argv].join("\n");
-    const appendedPath = argv.find((value) => value.includes("openclaw-cli-images-"));
+    const appendedPath = argv.find((value) => value.includes("crixly-cli-images-"));
     expect(appendedPath).toBeDefined();
     expect(appendedPath).not.toBe(sourceImage);
     expect(promptCarrier).toContain(appendedPath ?? "");
@@ -356,7 +356,7 @@ describe("runCliAgent spawn path", () => {
     );
 
     const tempDir = await fs.mkdtemp(
-      path.join(resolvePreferredOpenClawTmpDir(), "openclaw-cli-explicit-images-"),
+      path.join(resolvePreferredCrixlyTmpDir(), "crixly-cli-explicit-images-"),
     );
     const sourceImage = path.join(tempDir, "ignored-prompt-image.png");
     await fs.writeFile(sourceImage, Buffer.from(SMALL_PNG_BASE64, "base64"));
@@ -385,7 +385,7 @@ describe("runCliAgent spawn path", () => {
   it("falls back to per-agent workspace when workspaceDir is missing", async () => {
     const runCliAgent = await setupCliRunnerTestModule();
     const tempDir = await fs.mkdtemp(
-      path.join(process.env.TMPDIR ?? "/tmp", "openclaw-cli-runner-"),
+      path.join(process.env.TMPDIR ?? "/tmp", "crixly-cli-runner-"),
     );
     const fallbackWorkspace = path.join(tempDir, "workspace-main");
     await fs.mkdir(fallbackWorkspace, { recursive: true });
@@ -395,7 +395,7 @@ describe("runCliAgent spawn path", () => {
           workspace: fallbackWorkspace,
         },
       },
-    } satisfies OpenClawConfig;
+    } satisfies CrixlyConfig;
 
     supervisorSpawnMock.mockResolvedValueOnce(
       createManagedRun({

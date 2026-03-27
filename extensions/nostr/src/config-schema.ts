@@ -1,5 +1,5 @@
-import { AllowFromListSchema, DmPolicySchema } from "openclaw/plugin-sdk/channel-config-schema";
-import { z } from "openclaw/plugin-sdk/zod";
+import { AllowFromListSchema, DmPolicySchema } from "crixly/plugin-sdk/channel-config-schema";
+import { z } from "crixly/plugin-sdk/zod";
 import { MarkdownConfigSchema, buildChannelConfigSchema } from "../api.js";
 
 /**

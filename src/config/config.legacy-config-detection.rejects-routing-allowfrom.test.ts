@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "./config.js";
+import type { CrixlyConfig } from "./config.js";
 import { migrateLegacyConfig, validateConfigObject } from "./config.js";
 
 function getChannelConfig(config: unknown, provider: string) {
@@ -53,7 +53,7 @@ describe("legacy config detection", () => {
   });
   it("does not rewrite removed routing.groupChat.mentionPatterns migrations", async () => {
     const res = migrateLegacyConfig({
-      routing: { groupChat: { mentionPatterns: ["@openclaw"] } },
+      routing: { groupChat: { mentionPatterns: ["@crixly"] } },
     });
     expect(res.changes).toEqual([]);
     expect(res.config).toBeNull();
@@ -212,7 +212,7 @@ describe("legacy config detection", () => {
         list: [
           {
             id: "work",
-            workspace: "~/openclaw-work",
+            workspace: "~/crixly-work",
             tools: {
               elevated: {
                 enabled: false,
@@ -512,7 +512,7 @@ describe("legacy config detection", () => {
             },
           },
         },
-        assert: (config: NonNullable<OpenClawConfig>) => {
+        assert: (config: NonNullable<CrixlyConfig>) => {
           expect(config.channels?.discord?.accounts?.work?.streaming).toBe("partial");
           expect(config.channels?.discord?.accounts?.work?.streamMode).toBeUndefined();
         },
@@ -526,7 +526,7 @@ describe("legacy config detection", () => {
             },
           },
         },
-        assert: (config: NonNullable<OpenClawConfig>) => {
+        assert: (config: NonNullable<CrixlyConfig>) => {
           expect(config.channels?.slack?.streaming).toBe("progress");
           expect(config.channels?.slack?.streamMode).toBeUndefined();
           expect(config.channels?.slack?.nativeStreaming).toBe(true);
@@ -541,7 +541,7 @@ describe("legacy config detection", () => {
             },
           },
         },
-        assert: (config: NonNullable<OpenClawConfig>) => {
+        assert: (config: NonNullable<CrixlyConfig>) => {
           expect(config.channels?.slack?.streaming).toBe("off");
           expect(config.channels?.slack?.nativeStreaming).toBe(false);
         },

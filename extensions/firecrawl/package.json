@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/firecrawl-plugin",
+  "name": "@crixly/firecrawl-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Firecrawl plugin",
+  "description": "Crixly Firecrawl plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

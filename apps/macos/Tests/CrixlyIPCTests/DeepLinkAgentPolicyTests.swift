@@ -1,6 +1,6 @@
-import OpenClawKit
+import CrixlyKit
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct DeepLinkAgentPolicyTests {
     @Test func `validate message for handle rejects too long when unkeyed`() {

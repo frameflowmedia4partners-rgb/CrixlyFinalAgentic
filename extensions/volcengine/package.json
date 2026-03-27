@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/volcengine-provider",
+  "name": "@crixly/volcengine-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Volcengine provider plugin",
+  "description": "Crixly Volcengine provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

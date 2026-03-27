@@ -1,5 +1,5 @@
 import Testing
-@testable import OpenClaw
+@testable import Crixly
 
 struct VoicePushToTalkTests {
     @Test func `delta trims committed prefix`() {

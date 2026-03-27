@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/modelstudio-provider",
+  "name": "@crixly/modelstudio-provider",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Model Studio provider plugin",
+  "description": "Crixly Model Studio provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

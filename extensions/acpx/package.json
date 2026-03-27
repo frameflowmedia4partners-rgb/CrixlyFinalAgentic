@@ -1,12 +1,12 @@
 {
-  "name": "@openclaw/acpx",
+  "name": "@crixly/acpx",
   "version": "2026.3.26",
-  "description": "OpenClaw ACP runtime backend via acpx",
+  "description": "Crixly ACP runtime backend via acpx",
   "type": "module",
   "dependencies": {
     "acpx": "0.3.1"
   },
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

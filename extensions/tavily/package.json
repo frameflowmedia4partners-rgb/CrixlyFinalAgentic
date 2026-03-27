@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/tavily-plugin",
+  "name": "@crixly/tavily-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Tavily plugin",
+  "description": "Crixly Tavily plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,10 +1,10 @@
-import type { OpenClawConfig } from "openclaw/plugin-sdk/browser-support";
+import type { CrixlyConfig } from "crixly/plugin-sdk/browser-support";
 import {
   normalizePluginsConfig,
   resolveEffectiveEnableState,
-} from "openclaw/plugin-sdk/browser-support";
+} from "crixly/plugin-sdk/browser-support";
 
-export function isDefaultBrowserPluginEnabled(cfg: OpenClawConfig): boolean {
+export function isDefaultBrowserPluginEnabled(cfg: CrixlyConfig): boolean {
   return resolveEffectiveEnableState({
     id: "browser",
     origin: "bundled",

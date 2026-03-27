@@ -34,8 +34,8 @@ describe("config io owner display secret autofill", () => {
   });
 
   it("auto-generates and persists commands.ownerDisplaySecret in hash mode", async () => {
-    await withTempHome("openclaw-owner-display-secret-", async (home) => {
-      const configPath = path.join(home, ".openclaw", "openclaw.json");
+    await withTempHome("crixly-owner-display-secret-", async (home) => {
+      const configPath = path.join(home, ".crixly", "crixly.json");
       await fs.mkdir(path.dirname(configPath), { recursive: true });
       await fs.writeFile(
         configPath,

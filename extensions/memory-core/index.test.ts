@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/memory-core";
+import type { CrixlyConfig } from "crixly/plugin-sdk/memory-core";
 import { describe, expect, it, vi } from "vitest";
 import plugin, {
   buildMemoryFlushPlan,
@@ -114,7 +114,7 @@ describe("buildMemoryFlushPlan", () => {
         timeFormat: "12",
       },
     },
-  } as OpenClawConfig;
+  } as CrixlyConfig;
 
   it("replaces YYYY-MM-DD using user timezone and appends current time", () => {
     const plan = buildMemoryFlushPlan({

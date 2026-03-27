@@ -13,19 +13,19 @@ vi.mock("../plugins/tools.js", () => ({
   getPluginToolMeta: vi.fn(() => undefined),
 }));
 
-let createOpenClawTools: typeof import("./openclaw-tools.js").createOpenClawTools;
-let createOpenClawCodingTools: typeof import("./pi-tools.js").createOpenClawCodingTools;
+let createCrixlyTools: typeof import("./crixly-tools.js").createCrixlyTools;
+let createCrixlyCodingTools: typeof import("./pi-tools.js").createCrixlyCodingTools;
 
-describe("createOpenClawTools plugin context", () => {
+describe("createCrixlyTools plugin context", () => {
   beforeEach(async () => {
     resolvePluginToolsMock.mockClear();
     vi.resetModules();
-    ({ createOpenClawTools } = await import("./openclaw-tools.js"));
-    ({ createOpenClawCodingTools } = await import("./pi-tools.js"));
+    ({ createCrixlyTools } = await import("./crixly-tools.js"));
+    ({ createCrixlyCodingTools } = await import("./pi-tools.js"));
   });
 
   it("forwards trusted requester sender identity to plugin tool context", () => {
-    createOpenClawTools({
+    createCrixlyTools({
       config: {} as never,
       requesterSenderId: "trusted-sender",
       senderIsOwner: true,
@@ -42,7 +42,7 @@ describe("createOpenClawTools plugin context", () => {
   });
 
   it("forwards ephemeral sessionId to plugin tool context", () => {
-    createOpenClawTools({
+    createCrixlyTools({
       config: {} as never,
       agentSessionKey: "agent:main:telegram:direct:12345",
       sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -59,7 +59,7 @@ describe("createOpenClawTools plugin context", () => {
   });
 
   it("forwards browser session wiring to plugin tool context", () => {
-    createOpenClawTools({
+    createCrixlyTools({
       config: {} as never,
       sandboxBrowserBridgeUrl: "http://127.0.0.1:9999",
       allowHostBrowserControl: true,
@@ -78,7 +78,7 @@ describe("createOpenClawTools plugin context", () => {
   });
 
   it("forwards gateway subagent binding for plugin tools", () => {
-    createOpenClawTools({
+    createCrixlyTools({
       config: {} as never,
       allowGatewaySubagentBinding: true,
     });
@@ -91,7 +91,7 @@ describe("createOpenClawTools plugin context", () => {
   });
 
   it("forwards gateway subagent binding through coding tools", () => {
-    createOpenClawCodingTools({
+    createCrixlyCodingTools({
       config: {} as never,
       allowGatewaySubagentBinding: true,
     });

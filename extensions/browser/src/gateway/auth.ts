@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/browser-support";
+export * from "crixly/plugin-sdk/browser-support";

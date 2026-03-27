@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/microsoft-foundry",
+  "name": "@crixly/microsoft-foundry",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Microsoft Foundry provider plugin",
+  "description": "Crixly Microsoft Foundry provider plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

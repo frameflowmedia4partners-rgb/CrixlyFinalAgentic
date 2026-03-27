@@ -1,4 +1,4 @@
-package ai.openclaw.app.ui.chat
+package ai.crixly.app.ui.chat
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -25,26 +25,26 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ai.openclaw.app.chat.ChatMessage
-import ai.openclaw.app.chat.ChatMessageContent
-import ai.openclaw.app.chat.ChatPendingToolCall
-import ai.openclaw.app.tools.ToolDisplayRegistry
-import ai.openclaw.app.ui.mobileAccent
-import ai.openclaw.app.ui.mobileAccentSoft
-import ai.openclaw.app.ui.mobileBorder
-import ai.openclaw.app.ui.mobileBorderStrong
-import ai.openclaw.app.ui.mobileCallout
-import ai.openclaw.app.ui.mobileCaption1
-import ai.openclaw.app.ui.mobileCaption2
-import ai.openclaw.app.ui.mobileCardSurface
-import ai.openclaw.app.ui.mobileCodeBg
-import ai.openclaw.app.ui.mobileCodeBorder
-import ai.openclaw.app.ui.mobileCodeText
-import ai.openclaw.app.ui.mobileHeadline
-import ai.openclaw.app.ui.mobileText
-import ai.openclaw.app.ui.mobileTextSecondary
-import ai.openclaw.app.ui.mobileWarning
-import ai.openclaw.app.ui.mobileWarningSoft
+import ai.crixly.app.chat.ChatMessage
+import ai.crixly.app.chat.ChatMessageContent
+import ai.crixly.app.chat.ChatPendingToolCall
+import ai.crixly.app.tools.ToolDisplayRegistry
+import ai.crixly.app.ui.mobileAccent
+import ai.crixly.app.ui.mobileAccentSoft
+import ai.crixly.app.ui.mobileBorder
+import ai.crixly.app.ui.mobileBorderStrong
+import ai.crixly.app.ui.mobileCallout
+import ai.crixly.app.ui.mobileCaption1
+import ai.crixly.app.ui.mobileCaption2
+import ai.crixly.app.ui.mobileCardSurface
+import ai.crixly.app.ui.mobileCodeBg
+import ai.crixly.app.ui.mobileCodeBorder
+import ai.crixly.app.ui.mobileCodeText
+import ai.crixly.app.ui.mobileHeadline
+import ai.crixly.app.ui.mobileText
+import ai.crixly.app.ui.mobileTextSecondary
+import ai.crixly.app.ui.mobileWarning
+import ai.crixly.app.ui.mobileWarningSoft
 import java.util.Locale
 
 private data class ChatBubbleStyle(
@@ -190,7 +190,7 @@ fun ChatPendingToolsBubble(toolCalls: List<ChatPendingToolCall>) {
 fun ChatStreamingAssistantBubble(text: String) {
   ChatBubbleContainer(
     style = bubbleStyle("assistant").copy(borderColor = mobileAccent),
-    roleLabel = "OpenClaw · Live",
+    roleLabel = "Crixly · Live",
   ) {
     ChatMarkdown(text = text, textColor = mobileText)
   }
@@ -229,7 +229,7 @@ private fun roleLabel(role: String): String {
   return when (role) {
     "user" -> "You"
     "system" -> "System"
-    else -> "OpenClaw"
+    else -> "Crixly"
   }
 }
 

@@ -1,4 +1,4 @@
-import { z } from "openclaw/plugin-sdk/zod";
+import { z } from "crixly/plugin-sdk/zod";
 import { MarkdownConfigSchema } from "../runtime-api.js";
 
 /**

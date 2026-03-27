@@ -57,10 +57,10 @@ function resolveImportedExternalId(message: unknown): string | undefined {
     return undefined;
   }
   const meta =
-    "__openclaw" in message &&
-    (message as { __openclaw?: unknown }).__openclaw &&
-    typeof (message as { __openclaw?: unknown }).__openclaw === "object"
-      ? ((message as { __openclaw?: Record<string, unknown> }).__openclaw ?? {})
+    "__crixly" in message &&
+    (message as { __crixly?: unknown }).__crixly &&
+    typeof (message as { __crixly?: unknown }).__crixly === "object"
+      ? ((message as { __crixly?: Record<string, unknown> }).__crixly ?? {})
       : undefined;
   const externalId = meta?.externalId;
   return typeof externalId === "string" && externalId.trim() ? externalId : undefined;

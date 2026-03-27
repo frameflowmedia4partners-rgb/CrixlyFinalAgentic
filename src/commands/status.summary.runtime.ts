@@ -2,7 +2,7 @@ import { resolveConfiguredProviderFallback } from "../agents/configured-provider
 import { DEFAULT_CONTEXT_TOKENS, DEFAULT_MODEL, DEFAULT_PROVIDER } from "../agents/defaults.js";
 import { resolveAgentModelPrimaryValue } from "../config/model-input.js";
 import type { SessionEntry } from "../config/sessions/types.js";
-import type { OpenClawConfig } from "../config/types.js";
+import type { CrixlyConfig } from "../config/types.js";
 
 function parseStatusModelRef(
   raw: string,
@@ -25,7 +25,7 @@ function parseStatusModelRef(
 }
 
 function resolveStatusModelRefFromRaw(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   rawModel: string;
   defaultProvider: string;
 }): { provider: string; model: string } | null {
@@ -53,7 +53,7 @@ function resolveStatusModelRefFromRaw(params: {
 }
 
 function resolveConfiguredStatusModelRef(params: {
-  cfg: OpenClawConfig;
+  cfg: CrixlyConfig;
   defaultProvider: string;
   defaultModel: string;
   agentId?: string;
@@ -98,7 +98,7 @@ function resolveConfiguredStatusModelRef(params: {
 }
 
 function resolveConfiguredProviderContextWindow(
-  cfg: OpenClawConfig | undefined,
+  cfg: CrixlyConfig | undefined,
   provider: string,
   model: string,
 ): number | undefined {
@@ -142,7 +142,7 @@ function classifySessionKey(key: string, entry?: SessionEntry) {
 }
 
 function resolveSessionModelRef(
-  cfg: OpenClawConfig,
+  cfg: CrixlyConfig,
   entry?:
     | SessionEntry
     | Pick<SessionEntry, "model" | "modelProvider" | "modelOverride" | "providerOverride">,
@@ -189,7 +189,7 @@ function resolveSessionModelRef(
 }
 
 function resolveContextTokensForModel(params: {
-  cfg?: OpenClawConfig;
+  cfg?: CrixlyConfig;
   provider?: string;
   model?: string;
   contextTokensOverride?: number;

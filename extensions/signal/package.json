@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/signal",
+  "name": "@crixly/signal",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Signal channel plugin",
+  "description": "Crixly Signal channel plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],

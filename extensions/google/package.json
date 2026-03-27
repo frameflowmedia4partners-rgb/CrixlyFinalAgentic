@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/google-plugin",
+  "name": "@crixly/google-plugin",
   "version": "2026.3.26",
   "private": true,
-  "description": "OpenClaw Google plugin",
+  "description": "Crixly Google plugin",
   "type": "module",
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ]

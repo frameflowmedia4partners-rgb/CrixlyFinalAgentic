@@ -1,7 +1,7 @@
 {
-  "name": "@openclaw/feishu",
+  "name": "@crixly/feishu",
   "version": "2026.3.26",
-  "description": "OpenClaw Feishu/Lark channel plugin (community maintained by @m1heng)",
+  "description": "Crixly Feishu/Lark channel plugin (community maintained by @m1heng)",
   "type": "module",
   "dependencies": {
     "@larksuiteoapi/node-sdk": "^1.60.0",
@@ -9,17 +9,17 @@
     "https-proxy-agent": "^8.0.0"
   },
   "devDependencies": {
-    "openclaw": "workspace:*"
+    "crixly": "workspace:*"
   },
   "peerDependencies": {
-    "openclaw": ">=2026.3.26"
+    "crixly": ">=2026.3.26"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "crixly": {
       "optional": true
     }
   },
-  "openclaw": {
+  "crixly": {
     "extensions": [
       "./index.ts"
     ],
@@ -38,7 +38,7 @@
       "quickstartAllowFrom": true
     },
     "install": {
-      "npmSpec": "@openclaw/feishu",
+      "npmSpec": "@crixly/feishu",
       "localPath": "extensions/feishu",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.3.26"

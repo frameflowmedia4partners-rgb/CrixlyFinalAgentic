@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { withFetchPreconnect } from "../test-utils/fetch-mock.js";
 
 vi.mock("../plugins/tools.js", () => ({
@@ -75,15 +75,15 @@ vi.mock("./tools/tts-tool.js", () => ({
   createTtsTool: mockToolFactory("tts_stub"),
 }));
 
-function asConfig(value: unknown): OpenClawConfig {
-  return value as OpenClawConfig;
+function asConfig(value: unknown): CrixlyConfig {
+  return value as CrixlyConfig;
 }
 
 let secretsRuntime: typeof import("../secrets/runtime.js");
-let createOpenClawTools: typeof import("./openclaw-tools.js").createOpenClawTools;
+let createCrixlyTools: typeof import("./crixly-tools.js").createCrixlyTools;
 
-function findTool(name: string, config: OpenClawConfig) {
-  const allTools = createOpenClawTools({ config, sandboxed: true });
+function findTool(name: string, config: CrixlyConfig) {
+  const allTools = createCrixlyTools({ config, sandboxed: true });
   const tool = allTools.find((candidate) => candidate.name === name);
   expect(tool).toBeDefined();
   if (!tool) {
@@ -98,24 +98,24 @@ function makeHeaders(map: Record<string, string>): { get: (key: string) => strin
   };
 }
 
-async function prepareAndActivate(params: { config: OpenClawConfig; env?: NodeJS.ProcessEnv }) {
+async function prepareAndActivate(params: { config: CrixlyConfig; env?: NodeJS.ProcessEnv }) {
   const snapshot = await secretsRuntime.prepareSecretsRuntimeSnapshot({
     config: params.config,
     env: params.env,
-    agentDirs: ["/tmp/openclaw-agent-main"],
+    agentDirs: ["/tmp/crixly-agent-main"],
     loadAuthStore: () => ({ version: 1, profiles: {} }),
   });
   secretsRuntime.activateSecretsRuntimeSnapshot(snapshot);
   return snapshot;
 }
 
-describe("openclaw tools runtime web metadata wiring", () => {
+describe("crixly tools runtime web metadata wiring", () => {
   const priorFetch = global.fetch;
 
   beforeEach(async () => {
     vi.resetModules();
     secretsRuntime = await import("../secrets/runtime.js");
-    ({ createOpenClawTools } = await import("./openclaw-tools.js"));
+    ({ createCrixlyTools } = await import("./crixly-tools.js"));
   });
 
   afterEach(() => {

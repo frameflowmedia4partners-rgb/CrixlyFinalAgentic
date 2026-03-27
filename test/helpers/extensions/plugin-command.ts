@@ -1,1 +1,1 @@
-export type { OpenClawPluginCommandDefinition } from "openclaw/plugin-sdk/core";
+export type { CRIXLYPluginCommandDefinition } from "crixly/plugin-sdk/core";

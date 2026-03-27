@@ -1,16 +1,16 @@
 import type { Command } from "commander";
 import { resolveAgentWorkspaceDir, resolveDefaultAgentId } from "../agents/agent-scope.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { CrixlyConfig } from "../config/config.js";
 import { loadConfig } from "../config/config.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
-import { loadOpenClawPlugins, type PluginLoadOptions } from "./loader.js";
-import type { OpenClawPluginCliCommandDescriptor } from "./types.js";
+import { loadCrixlyPlugins, type PluginLoadOptions } from "./loader.js";
+import type { CrixlyPluginCliCommandDescriptor } from "./types.js";
 import type { PluginLogger } from "./types.js";
 
 const log = createSubsystemLogger("plugins");
 
 function loadPluginCliRegistry(
-  cfg?: OpenClawConfig,
+  cfg?: CrixlyConfig,
   env?: NodeJS.ProcessEnv,
   loaderOptions?: Pick<PluginLoadOptions, "pluginSdkResolution">,
 ) {
@@ -26,7 +26,7 @@ function loadPluginCliRegistry(
     config,
     workspaceDir,
     logger,
-    registry: loadOpenClawPlugins({
+    registry: loadCrixlyPlugins({
       config,
       workspaceDir,
       env,
@@ -37,13 +37,13 @@ function loadPluginCliRegistry(
 }
 
 export function getPluginCliCommandDescriptors(
-  cfg?: OpenClawConfig,
+  cfg?: CrixlyConfig,
   env?: NodeJS.ProcessEnv,
-): OpenClawPluginCliCommandDescriptor[] {
+): CrixlyPluginCliCommandDescriptor[] {
   try {
     const { registry } = loadPluginCliRegistry(cfg, env);
     const seen = new Set<string>();
-    const descriptors: OpenClawPluginCliCommandDescriptor[] = [];
+    const descriptors: CrixlyPluginCliCommandDescriptor[] = [];
     for (const entry of registry.cliRegistrars) {
       for (const descriptor of entry.descriptors) {
         if (seen.has(descriptor.name)) {
@@ -61,7 +61,7 @@ export function getPluginCliCommandDescriptors(
 
 export function registerPluginCliCommands(
   program: Command,
-  cfg?: OpenClawConfig,
+  cfg?: CrixlyConfig,
   env?: NodeJS.ProcessEnv,
   loaderOptions?: Pick<PluginLoadOptions, "pluginSdkResolution">,
 ) {

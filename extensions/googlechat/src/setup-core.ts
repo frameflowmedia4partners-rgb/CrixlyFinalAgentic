@@ -2,7 +2,7 @@ import {
   createPatchedAccountSetupAdapter,
   createSetupInputPresenceValidator,
   DEFAULT_ACCOUNT_ID,
-} from "openclaw/plugin-sdk/setup";
+} from "crixly/plugin-sdk/setup";
 
 const channel = "googlechat" as const;
 
